@@ -1,0 +1,126 @@
+=== RUN   TestRecorded
+    engine_test.go:43: 0 exec launch launch 30
+    engine_test.go:43: 1 fork   30
+    engine_test.go:43: 2 fork burst burst 90
+    engine_test.go:43: 3 exit lifecycle lifecycle 100
+--- PASS: TestRecorded (0.01s)
+=== RUN   TestControls
+    engine_test.go:67: ordinary 0 0
+    engine_test.go:67: single 0 0
+    engine_test.go:67: launch 1 1
+    engine_test.go:67: burst 1 1
+    engine_test.go:67: expired 0 0
+    engine_test.go:67: sequence 1 1
+--- PASS: TestControls (0.02s)
+=== RUN   TestReuse
+--- PASS: TestReuse (0.02s)
+=== RUN   TestInvalid
+--- PASS: TestInvalid (0.00s)
+=== RUN   TestDecode
+--- PASS: TestDecode (0.00s)
+=== RUN   TestQueue
+--- PASS: TestQueue (0.00s)
+=== RUN   TestAuth
+--- PASS: TestAuth (0.00s)
+=== RUN   TestLatency
+    engine_test.go:167: ns p50 p95 p99 3778 5650 15146
+--- PASS: TestLatency (0.04s)
+=== RUN   TestHoldout
+    holdout_test.go:49: write again at boundary expected 2 observed 2
+    holdout_test.go:49: prior image too old expected 0 observed 0
+    holdout_test.go:49: exit at inclusive boundary expected 1 observed 1
+    holdout_test.go:49: interleaved fork burst expected 1 observed 1
+    holdout_test.go:49: separate fork windows expected 0 observed 0
+    holdout_test.go:49: different policy same instant expected 2 observed 2
+    holdout_test.go:49: approved interleave expected 0 observed 0
+    holdout_test.go:49: late write expected 1 observed 1
+    holdout_test.go:54: tp fp tn fn 5 0 3 0
+--- PASS: TestHoldout (0.03s)
+=== RUN   TestLateWrite
+--- PASS: TestLateWrite (0.00s)
+=== RUN   TestLabels
+    phase_test.go:39: normal 0 0
+    phase_test.go:39: unexpected 1 1
+    phase_test.go:39: read 0 0
+    phase_test.go:39: write 1 1
+    phase_test.go:39: approved 0 0
+    phase_test.go:39: unexpected port 1 1
+    phase_test.go:39: dedup 1 1
+    phase_test.go:39: mixed quiet 0 0
+    phase_test.go:39: sequence 2 2
+    phase_test.go:39: single fork 0 0
+    phase_test.go:39: burst 1 1
+    phase_test.go:39: exit alone 0 0
+--- PASS: TestLabels (0.04s)
+=== RUN   TestLineage
+--- PASS: TestLineage (0.00s)
+=== RUN   TestConfig
+--- PASS: TestConfig (0.01s)
+=== RUN   TestLabDB
+2026/12/22 13:06:23 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:0 Excluded:0 Segments:2 SpoolBytes:1327 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:0 Dropped:0 Committed:0 Unconfirmed:0 Retries:0 Depth:0 Peak:0 Running:true}"
+2026/12/22 13:06:23 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:3 Excluded:0 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:0 Dropped:1 Committed:3 Unconfirmed:0 Retries:0 Depth:0 Peak:3 Running:false}"
+--- PASS: TestLabDB (0.10s)
+=== RUN   TestBPFProof
+2026/12/22 13:06:23 INFO attached
+2026/12/22 13:06:23 INFO observed filtered reserveFailures emitted counts="[31 1 0 30]" queueDrops=1
+    sensor_integration_test.go:65: observed map[connect_19000:true connect_19001:true exec:true exit:true open_read:true open_write:true]
+--- PASS: TestBPFProof (0.26s)
+=== RUN   TestSpoolRestart
+--- PASS: TestSpoolRestart (0.01s)
+=== RUN   TestDamage
+--- PASS: TestDamage (0.01s)
+=== RUN   TestLateBounds
+--- PASS: TestLateBounds (0.00s)
+=== RUN   TestV3
+    v3_test.go:79: named image 1 1
+    v3_test.go:79: ordinary image 0 0
+    v3_test.go:79: exit alone 0 0
+    v3_test.go:79: short life 1 1
+    v3_test.go:79: exit before image 1 1
+    v3_test.go:79: same timestamp 0 0
+    v3_test.go:79: long life 0 0
+    v3_test.go:79: opposite order 0 0
+    v3_test.go:79: foreign prerequisite 0 0
+    v3_test.go:79: second exit suppressed 1 1
+    v3_test.go:79: read only 0 0
+    v3_test.go:79: write 1 1
+    v3_test.go:79: write behind read 1 1
+    v3_test.go:79: write beyond lateness 1 0
+    v3_test.go:79: repeated within suppression 1 1
+    v3_test.go:79: new period 2 2
+    v3_test.go:79: equal times different groups 2 2
+    v3_test.go:79: approved 0 0
+    v3_test.go:79: unexpected 1 1
+    v3_test.go:79: late unexpected 1 1
+    v3_test.go:79: duplicate connection 1 1
+    v3_test.go:79: approved interleaved 1 1
+    v3_test.go:79: cross group suppression 2 2
+    v3_test.go:79: single fork 0 0
+    v3_test.go:79: duplicate fork 0 0
+    v3_test.go:79: reversed burst 1 1
+    v3_test.go:79: foreign fork 0 0
+    v3_test.go:79: window exceeded 0 0
+    v3_test.go:79: inclusive window 1 1
+    v3_test.go:79: competing policies 2 2
+    v3_test.go:79: normal interleave 0 0
+    v3_test.go:79: long expiration 2 2
+    v3_test.go:79: known parent 1 1
+    v3_test.go:79: unknown parent 0 0
+    v3_test.go:79: other workload parent 0 0
+    v3_test.go:84: TP FP TN FN map[all:[19 0 15 1] ancestry:[1 0 2 0] burst:[2 0 4 0] file:[5 0 1 1] mixed:[2 0 1 0] network:[5 0 1 0] process:[1 0 2 0] sequence:[3 0 4 0]]
+--- PASS: TestV3 (0.09s)
+=== RUN   TestInventory
+--- PASS: TestInventory (0.00s)
+=== RUN   FuzzDecode
+=== RUN   FuzzDecode/seed#0
+=== RUN   FuzzDecode/seed#1
+--- PASS: FuzzDecode (0.00s)
+    --- PASS: FuzzDecode/seed#0 (0.00s)
+    --- PASS: FuzzDecode/seed#1 (0.00s)
+=== RUN   FuzzPolicy
+=== RUN   FuzzPolicy/seed#0
+--- PASS: FuzzPolicy (0.00s)
+    --- PASS: FuzzPolicy/seed#0 (0.00s)
+PASS
+coverage: 78.3% of statements
+ok  	sentinel	1.660s	coverage: 78.3% of statements

@@ -1,0 +1,54 @@
+1797944569.500012223
+1797945485.354801689
+rchar: 80105965
+wchar: 159762421
+syscr: 70267
+syscw: 22918
+read_bytes: 1075472
+write_bytes: 90906624
+cancelled_write_bytes: 0
+VmHWM:	   25676 kB
+VmRSS:	   23368 kB
+1318 1754
+2026/12/22 13:18:04 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:179997 Excluded:70540 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:250537 Dropped:0 Committed:179997 Unconfirmed:0 Retries:0 Depth:0 Peak:120 Running:true}"
+1797946399.367454553
+rchar: 200621529
+wchar: 400877776
+syscr: 144138
+syscw: 45266
+read_bytes: 1075472
+write_bytes: 221372416
+cancelled_write_bytes: 0
+VmHWM:	   25676 kB
+VmRSS:	   23000 kB
+2744 3492
+2026/12/22 13:33:16 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:449721 Excluded:70540 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:520261 Dropped:0 Committed:449721 Unconfirmed:0 Retries:0 Depth:0 Peak:120 Running:true}"
+2026/12/22 13:33:20 INFO observed filtered reserveFailures emitted counts="[540202 19656 0 520546]" queueDrops=0
+2026/12/22 13:33:20 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:450006 Excluded:70540 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:520546 Dropped:0 Committed:450006 Unconfirmed:0 Retries:0 Depth:0 Peak:120 Running:false}"
+ count  | count  |     percentile_disc     |      span       
+--------+--------+-------------------------+-----------------
+ 450006 | 450006 | {150688,461099,3983141} | 00:30:28.999968
+(1 row)
+
+   ?column?    | count  | alerts 
+---------------+--------+--------
+ connect_19000 | 112500 |      0
+ connect_19001 | 112500 |   2702
+ exec          |      3 |      3
+ exit          |      3 |      0
+ open_read     | 112500 |      0
+ open_write    | 112500 |   2702
+(6 rows)
+
+                         ?column?                          | count  
+-----------------------------------------------------------+--------
+ {"Pod": "", "Node": "", "Container": "", "Namespace": ""} | 450006
+(1 row)
+
+ risk | status 
+------+--------
+  100 | OPEN
+  100 | OPEN
+  100 | OPEN
+(3 rows)
+

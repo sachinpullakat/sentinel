@@ -1,0 +1,37 @@
+ref-f6e232fd
+ref-f6e232fd
+2026/12/22 12:56:11 INFO attached
+2026/12/22 12:56:11 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:0 Excluded:0 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:0 Dropped:0 Committed:0 Unconfirmed:0 Retries:0 Depth:0 Peak:0 Running:true}"
+2026/12/22 12:56:13 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:42 Excluded:0 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:42 Dropped:0 Committed:42 Unconfirmed:0 Retries:0 Depth:0 Peak:4 Running:true}"
+2026/12/22 12:56:16 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:42 Excluded:0 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:false Policy:0 RingFailures:0 Decoded:42 Dropped:0 Committed:42 Unconfirmed:0 Retries:0 Depth:0 Peak:4 Running:true}"
+2026/12/22 12:56:19 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:444 Excluded:0 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:444 Dropped:0 Committed:444 Unconfirmed:0 Retries:0 Depth:0 Peak:17 Running:true}"
+2026/12/22 12:56:21 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:444 Excluded:0 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:444 Dropped:0 Committed:444 Unconfirmed:0 Retries:0 Depth:0 Peak:17 Running:true}"
+ count | count |     percentile_disc      |      span       
+-------+-------+--------------------------+-----------------
+   486 |   486 | {244663,3207049,3994306} | 00:00:07.841103
+(1 row)
+
+   ?column?    | count | alerts 
+---------------+-------+--------
+ open_read     |   120 |      0
+ exec          |     3 |      3
+ connect_19001 |   120 |      3
+ exit          |     3 |      2
+ connect_19000 |   120 |      0
+ open_write    |   120 |      3
+(6 rows)
+
+                                                         ?column?                                                          | count 
+---------------------------------------------------------------------------------------------------------------------------+-------
+ {"Pod": "", "Node": "", "Container": "ref-2c94bf44", "Namespace": ""} |   486
+(1 row)
+
+ risk | status 
+------+--------
+  100 | OPEN
+  100 | OPEN
+  100 | OPEN
+(3 rows)
+
+ref-2c94bf44
+ref-f6e232fd

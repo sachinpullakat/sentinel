@@ -1,0 +1,3 @@
+NAME                        STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                      CONTAINER-RUNTIME
+sentinel-p3-control-plane   Ready    control-plane   2m51s   v1.32.5   [cluster-ip]    <none>        Debian GNU/Linux 12 (bookworm)   WSL2   containerd://2.1.1
+sentinel-p3-worker          Ready    <none>          2m40s   v1.32.5   [cluster-ip]    <none>        Debian GNU/Linux 12 (bookworm)   WSL2   containerd://2.1.1

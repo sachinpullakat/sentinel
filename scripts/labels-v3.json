@@ -1,0 +1,212 @@
+[
+ {
+  "Category": "process",
+  "Name": "named image",
+  "Trace": "x1",
+  "Want": 1
+ },
+ {
+  "Category": "process",
+  "Name": "ordinary image",
+  "Trace": "n1",
+  "Want": 0
+ },
+ {
+  "Category": "process",
+  "Name": "exit alone",
+  "Trace": "e1",
+  "Want": 0
+ },
+ {
+  "Category": "sequence",
+  "Name": "short life",
+  "Trace": "n1 e2",
+  "Want": 1
+ },
+ {
+  "Category": "sequence",
+  "Name": "exit before image",
+  "Trace": "e2 n1",
+  "Want": 1
+ },
+ {
+  "Category": "sequence",
+  "Name": "same timestamp",
+  "Trace": "n2 e2",
+  "Want": 0
+ },
+ {
+  "Category": "sequence",
+  "Name": "long life",
+  "Trace": "n1 e11000000000",
+  "Want": 0
+ },
+ {
+  "Category": "sequence",
+  "Name": "opposite order",
+  "Trace": "e1 n2",
+  "Want": 0
+ },
+ {
+  "Category": "sequence",
+  "Name": "foreign prerequisite",
+  "Trace": "n1B e2",
+  "Want": 0
+ },
+ {
+  "Category": "sequence",
+  "Name": "second exit suppressed",
+  "Trace": "n1 e2 e3",
+  "Want": 1
+ },
+ {
+  "Category": "file",
+  "Name": "read only",
+  "Trace": "r1",
+  "Want": 0
+ },
+ {
+  "Category": "file",
+  "Name": "write",
+  "Trace": "w1",
+  "Want": 1
+ },
+ {
+  "Category": "file",
+  "Name": "write behind read",
+  "Trace": "r900 w800",
+  "Want": 1
+ },
+ {
+  "Category": "file",
+  "Name": "write beyond lateness",
+  "Trace": "r6000000 w1",
+  "Want": 1
+ },
+ {
+  "Category": "file",
+  "Name": "repeated within suppression",
+  "Trace": "w1 w999",
+  "Want": 1
+ },
+ {
+  "Category": "file",
+  "Name": "new period",
+  "Trace": "w1 w1000000001",
+  "Want": 2
+ },
+ {
+  "Category": "file",
+  "Name": "equal times different groups",
+  "Trace": "w1 w1B",
+  "Want": 2
+ },
+ {
+  "Category": "network",
+  "Name": "approved",
+  "Trace": "a1",
+  "Want": 0
+ },
+ {
+  "Category": "network",
+  "Name": "unexpected",
+  "Trace": "u1",
+  "Want": 1
+ },
+ {
+  "Category": "network",
+  "Name": "late unexpected",
+  "Trace": "a5000001 u1",
+  "Want": 1
+ },
+ {
+  "Category": "network",
+  "Name": "duplicate connection",
+  "Trace": "u2 u2",
+  "Want": 1
+ },
+ {
+  "Category": "network",
+  "Name": "approved interleaved",
+  "Trace": "a1 u2 a3",
+  "Want": 1
+ },
+ {
+  "Category": "network",
+  "Name": "cross group suppression",
+  "Trace": "u1 u2B",
+  "Want": 2
+ },
+ {
+  "Category": "burst",
+  "Name": "single fork",
+  "Trace": "f1",
+  "Want": 0
+ },
+ {
+  "Category": "burst",
+  "Name": "duplicate fork",
+  "Trace": "f1 f1",
+  "Want": 0
+ },
+ {
+  "Category": "burst",
+  "Name": "reversed burst",
+  "Trace": "f2 f1",
+  "Want": 1
+ },
+ {
+  "Category": "burst",
+  "Name": "foreign fork",
+  "Trace": "f1 f2B",
+  "Want": 0
+ },
+ {
+  "Category": "burst",
+  "Name": "window exceeded",
+  "Trace": "f1 f5000000002",
+  "Want": 0
+ },
+ {
+  "Category": "burst",
+  "Name": "inclusive window",
+  "Trace": "f1 f5000000001",
+  "Want": 1
+ },
+ {
+  "Category": "mixed",
+  "Name": "competing policies",
+  "Trace": "u1 w1",
+  "Want": 2
+ },
+ {
+  "Category": "mixed",
+  "Name": "normal interleave",
+  "Trace": "a1 r2 n3",
+  "Want": 0
+ },
+ {
+  "Category": "mixed",
+  "Name": "long expiration",
+  "Trace": "w1 w301000000000",
+  "Want": 2
+ },
+ {
+  "Category": "ancestry",
+  "Name": "known parent",
+  "Trace": "n1 c2",
+  "Want": 1
+ },
+ {
+  "Category": "ancestry",
+  "Name": "unknown parent",
+  "Trace": "c2",
+  "Want": 0
+ },
+ {
+  "Category": "ancestry",
+  "Name": "other workload parent",
+  "Trace": "n1B c2",
+  "Want": 0
+ }
+]

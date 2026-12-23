@@ -1,0 +1,26 @@
+File: test
+Build ID: ref-928f4b20
+Type: cpu
+Time: 2026-12-22 12:12:05 UTC
+Duration: 1.21s, Total samples = 1.22s (101.17%)
+Showing nodes accounting for 0.26s, 21.31% of 1.22s total
+Showing top 18 nodes out of 129
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%         1s 81.97%  sentinel.BenchmarkApply
+         0     0%     0%         1s 81.97%  testing.(*B).run1.func1
+         0     0%     0%         1s 81.97%  testing.(*B).runN
+     0.06s  4.92%  4.92%      0.96s 78.69%  sentinel.(*Engine).Apply
+     0.01s  0.82%  5.74%      0.41s 33.61%  fmt.Sprintf
+     0.01s  0.82%  6.56%      0.30s 24.59%  runtime.mallocgc
+     0.03s  2.46%  9.02%      0.26s 21.31%  sentinel.Event.Key (inline)
+     0.02s  1.64% 10.66%      0.23s 18.85%  runtime.growslice
+         0     0% 10.66%      0.21s 17.21%  runtime.systemstack
+     0.02s  1.64% 12.30%      0.21s 17.21%  sentinel.Event.ParentKey (inline)
+     0.03s  2.46% 14.75%      0.19s 15.57%  fmt.(*pp).doPrintf
+         0     0% 14.75%      0.15s 12.30%  runtime.gcBgMarkWorker
+     0.03s  2.46% 17.21%      0.14s 11.48%  runtime.slicebytetostring
+     0.02s  1.64% 18.85%      0.12s  9.84%  fmt.(*pp).printArg
+         0     0% 18.85%      0.12s  9.84%  runtime.gcBgMarkWorker.func2
+     0.01s  0.82% 19.67%      0.12s  9.84%  runtime.gcDrain
+         0     0% 19.67%      0.12s  9.84%  runtime.gcDrainMarkWorkerDedicated (inline)
+     0.02s  1.64% 21.31%      0.12s  9.84%  runtime.mallocgcSmallScanNoHeader

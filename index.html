@@ -1,0 +1,87 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Sentinel · Investigation</title>
+<style>
+*{box-sizing:border-box}body{background:#081117;color:#e7f3f7;font:15px/1.65 system-ui;margin:auto;max-width:1160px;padding:4vw}header,section,summary{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{border-bottom:1px solid #283943;padding-bottom:20px}strong{font-size:21px;letter-spacing:3px}b,small{color:#56dfcc}small{font:12px monospace;letter-spacing:1px}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-1px;margin:35px 0 12px}article,details,input,button{background:#101d26;border:1px solid #253743;border-radius:9px;padding:18px}article{flex:1;min-width:140px;color:#aac1ce}article b{display:block;font-size:30px}input,button{color:white;padding:12px}button,summary{cursor:pointer}button:hover,details[open]{border-color:#52cfbe}details{margin:9px 0}summary b{min-width:148px}em{margin-left:auto;color:#ffc686;font-style:normal}p{color:#adc4cd}code{overflow-wrap:anywhere}form{margin-left:auto}#search{width:100%;margin:20px 0 10px}details[open] summary{padding-bottom:14px;border-bottom:1px solid #253743}
+#policy{margin-top:24px}textarea{width:100%;min-height:320px;color:#dff9f7;background:#081117;border:1px solid #39535f;padding:14px;margin:12px 0;font:14px/1.5 monospace}#policyResult{padding:12px;color:#ffc686}#mode{margin-right:auto}
+</style>
+<header><strong>◈ SENTINEL</strong><small id=mode>INVESTIGATION · READ ONLY</small><form id=login><input type=password id=token placeholder="Reader token" required><label><input id=live type=checkbox> Stream</label> <button>Load evidence</button></form></header>
+<h1>Process investigation</h1><p id=statusLine>Enter a reader token to load up to 200 recent records.</p><section id=health></section><p id=inventory></p><section id=stats></section>
+<input id=search placeholder="Search PID, rule, event or cgroup" aria-label="Search events"><main></main>
+<details id=policy hidden><summary>Detection policies · YAML</summary>
+<p>Validation and activation require an administrator token. Activation resets correlation state for every connected agent.</p>
+<textarea aria-label="Detection rules" id=yaml spellcheck=false></textarea>
+<button id=validate>Validate draft</button> <button id=activate>Activate rules</button><output id=policyResult></output></details>
+<script>
+const $=id=>document.getElementById(id)
+let rows=[],cases=[],historyRows=[]
+function add(parent,tag,value){let el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
+function render(){
+ let main=document.querySelector('main');main.replaceChildren();$('stats').replaceChildren()
+ for(let [k,v] of Object.entries({'Events':rows.length,'Processes':new Set(rows.map(e=>e.PID+'/'+e.Start)).size,'Alerts':rows.reduce((n,e)=>n+(e.Alerts||[]).length,0),'Open incidents':cases.filter(c=>c.status==='OPEN').length}))add(add($('stats'),'article',k),'b',v)
+ for(let c of cases){let d=add(main,'details',''),s=add(d,'summary','Incident · '+c.id.split('-').pop());add(s,'em',c.status+'  /  Risk '+c.risk)
+ for(let e of rows.filter(e=>e.Group===c.id).reverse())add(d,'p',e.NS+' ns   ·   '+e.Kind+'   '+e.PID+'   '+(e.Alerts||[]).map(a=>a.ID).join(', '))
+ for(let h of historyRows.filter(h=>h.incident===c.id))add(d,'p',h.changed+' · '+h.status+' · '+h.note)}
+ add(main,'h2','Event timeline')
+ let matches=rows.filter(e=>JSON.stringify(e).toLowerCase().includes($('search').value.toLowerCase()))
+ if(!matches.length)add(main,'p','No matching evidence')
+ for(let e of matches){
+ let d=add(main,'details',''),s=add(d,'summary','');add(s,'b',e.Kind.toUpperCase());add(s,'code',e.Comm+' #'+e.PID);add(s,'small',e.NS+' ns');add(s,'em',(e.Alerts||[]).map(a=>a.ID).join(', '))
+ if(e.DetectionNS!=null)add(d,'p','Detection delay · '+(e.DetectionNS/1000).toFixed(1)+' µs')
+ add(d,'p','Process lineage · PID / start time');add(d,'code',[...e.Ancestors].reverse().concat(e.PID+'/'+e.Start).join(' → '))
+ add(d,'p','UID '+e.UID+' · GID '+e.GID+' · Cgroup '+e.Cgroup+' · '+([e.Workload?.Node,e.Workload?.Namespace,e.Workload?.Pod,e.Workload?.Container].filter(Boolean).join(' / ')||'Container unresolved'))
+ for(let a of e.Alerts||[])add(d,'p',a.ID+' · +'+a.Severity+' points · '+a.Advice)
+ }}
+$('search').oninput=render
+async function policyEditor(token){
+ const path='/v1/policy',headers={Authorization:'Bearer '+token}
+ const res=await fetch(path,{headers});if(!res.ok)return
+ $('policy').hidden=false;$('yaml').value=await res.text()
+ async function submit(activate){
+ if(activate&&!confirm('Activate across all agents and reset correlation?'))return
+ try{
+ const r=await fetch(path+(activate?'':'/validate'),{method:'POST',headers,body:$('yaml').value})
+ $('policyResult').textContent=r.ok?(activate?'Saved · check heartbeat for policy version':'Valid draft'):await r.text()
+ }catch{$('policyResult').textContent='Request failed'}
+ }
+ $('validate').onclick=()=>submit(false);$('activate').onclick=()=>submit(true)
+}
+let stream
+function watch(token){
+ stream?.abort()
+ const control=new AbortController();stream=control
+ const get=async path=>{const r=await fetch('/v1/'+path,{headers:{Authorization:'Bearer '+token},signal:control.signal});if(!r.ok)throw Error(r.status);return r}
+ async function cycle(){
+ if(control.signal.aborted)return
+ let delay=250
+ try{
+ let [agents,inc,hist]=await Promise.all(['agents','incidents','history'].map(async path=>(await get(path)).json()))
+ cases=inc;historyRows=hist
+ $('health').replaceChildren()
+ for(const a of agents.slice(0,4)){
+ const s=a.stats
+ add($('health'),'article',(a.active?'Active':'Inactive')+' · '+a.run.slice(0,6)+' · '+'policy '+s.Policy+' · '+s.Committed+' committed · '+s.RingFailures+' ring failures · '+s.Dropped+' queue drops · '+s.Unconfirmed+' rejected · '+s.Durable+' durable · '+s.SpoolBytes+' / '+s.Quota+' B buffered · '+s.Segments+' batches · '+s.Late+' late · '+s.Expired+' expired · '+s.Retries+' retries · DB '+(s.DBReady?'connected':'unavailable')+' · queue '+s.Depth+' / peak '+s.Peak)
+ }
+ let buf='',received=false
+ const reader=(await get('stream')).body.pipeThrough(new TextDecoderStream()).getReader()
+ while(true){
+ const {value,done}=await reader.read();if(done)break
+ buf+=value
+ let end
+ while((end=buf.indexOf('\\n\\n'))>=0){
+ const block=buf.slice(0,end);buf=buf.slice(end+2)
+ rows=JSON.parse(block.slice(6)).map(x=>x.body);received=true
+ $('mode').textContent='KERNEL · LATEST 200'
+ $('statusLine').textContent='Connected · '+agents.filter(a=>a.active).length+' active agents · Incident history includes imports'
+ $('inventory').textContent='Observed cgroups · '+[...new Set(rows.map(e=>e.Cgroup))].join(', ')+' · Rules matched · '+[...new Set(rows.flatMap(e=>(e.Alerts||[]).map(a=>a.ID)))].join(', ')
+ if(!document.querySelector('main details[open]'))render();else $('statusLine').textContent+=' · View paused while investigating'
+ }}
+ if(!received)throw Error('empty stream')
+ }catch(err){if(control.signal.aborted)return;$('statusLine').textContent='Disconnected · '+err+' · Retrying';delay=3000}
+ setTimeout(cycle,delay)
+ }
+ cycle()
+}
+$('login').onsubmit=async e=>{e.preventDefault();stream?.abort();$('policy').hidden=true;$('yaml').value='';$('policyResult').textContent='';rows=[];cases=[];historyRows=[];render();$('validate').onclick=$('activate').onclick=null;$('health').replaceChildren();$('inventory').textContent='';$('mode').textContent='DATABASE · SNAPSHOT';$('statusLine').textContent='Loading…'
+try{[rows,cases,historyRows]=await Promise.all(['events','incidents','history'].map(async path=>{let r=await fetch('/v1/'+path,{headers:{Authorization:'Bearer '+$('token').value}});if(!r.ok)throw Error(r.status);return r.json()}));rows=rows.map(x=>x.body);$('statusLine').textContent='Database snapshot · newest events first';render();policyEditor($('token').value).catch(()=>{});if($('live').checked)watch($('token').value)}catch(err){$('statusLine').textContent='Load failed · '+err+' · Check token and retry'}finally{$('token').value=''}}
+if(location.protocol==='file:'){$('mode').textContent='RECORDED · READ ONLY';$('policy').remove()}
+// SNAPSHOT
+</script></html>

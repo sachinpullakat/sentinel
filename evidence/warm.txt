@@ -1,0 +1,30 @@
+WSL2
+2026/12/22 12:23:29 INFO attached
+1797942209.346552868
+1797942209.866886302
+VmHWM:	   24044 kB
+VmRSS:	   24044 kB
+agent CPU ticks (user, system) 2 4
+100
+2026/12/22 12:23:31 INFO observed filtered reserveFailures emitted counts="[428 26 0 402]" queueDrops=0
+2026/12/22 12:23:31 INFO agent health="{Decoded:402 Dropped:0 Committed:402 Unconfirmed:0 Retries:0 Depth:0 Peak:7 Running:false}"
+ count | count |     percentile_disc     |      span       
+-------+-------+-------------------------+-----------------
+   402 |   402 | {110369,309658,3586538} | 00:00:00.595276
+(1 row)
+
+   ?column?    | count | alerts 
+---------------+-------+--------
+ open_read     |   100 |      0
+ exec          |     1 |      1
+ connect_19001 |   100 |      1
+ exit          |     1 |      0
+ connect_19000 |   100 |      0
+ open_write    |   100 |      1
+(6 rows)
+
+ risk | status 
+------+--------
+  100 | OPEN
+(1 row)
+

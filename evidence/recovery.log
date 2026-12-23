@@ -1,0 +1,37 @@
+ref-68b9eb93
+ref-68b9eb93
+2026/12/22 12:31:14 INFO attached
+2026/12/22 12:31:16 INFO agent health="{RingFailures:0 Decoded:17 Dropped:0 Committed:13 Unconfirmed:0 Retries:0 Depth:4 Peak:4 Running:true}"
+2026/12/22 12:31:19 WARN heartbeat failed
+2026/12/22 12:31:19 INFO agent health="{RingFailures:0 Decoded:42 Dropped:0 Committed:42 Unconfirmed:0 Retries:0 Depth:0 Peak:4 Running:true}"
+2026/12/22 12:31:21 INFO agent health="{RingFailures:0 Decoded:444 Dropped:370 Committed:74 Unconfirmed:0 Retries:0 Depth:0 Peak:32 Running:true}"
+2026/12/22 12:31:24 INFO agent health="{RingFailures:0 Decoded:473 Dropped:370 Committed:99 Unconfirmed:0 Retries:0 Depth:4 Peak:32 Running:true}"
+ count | count |        percentile_disc         |      span       
+-------+-------+--------------------------------+-----------------
+   116 |   116 | {157528,2192299719,2193414171} | 00:00:07.795168
+(1 row)
+
+   ?column?    | count | alerts 
+---------------+-------+--------
+ open_read     |    28 |      0
+ exec          |     3 |      3
+ connect_19001 |    27 |      3
+ exit          |     2 |      2
+ connect_19000 |    28 |      0
+ open_write    |    28 |      3
+(6 rows)
+
+                               ?column?                                | count 
+-----------------------------------------------------------------------+-------
+ {"Pod": "", "Node": "", "Container": "ref-ae621436", "Namespace": ""} |   116
+(1 row)
+
+ risk | status 
+------+--------
+  100 | OPEN
+  100 | OPEN
+  100 | OPEN
+(3 rows)
+
+ref-28e10961
+ref-68b9eb93

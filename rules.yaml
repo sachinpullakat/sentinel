@@ -1,0 +1,38 @@
+- id: launch
+  kind: exec
+  comm: sentinel-lab
+  severity: 30
+  count: 1
+  window: 5
+  suppress: 2
+  advice: Verify the lab invocation and parent.
+- id: burst
+  kind: fork
+  comm: sentinel-lab
+  severity: 60
+  count: 2
+  window: 5
+  suppress: 5
+  advice: Review child creation against the expected two forks.
+- id: lifecycle
+  kind: exit
+  after: exec
+  severity: 20
+  count: 1
+  window: 10
+  suppress: 1
+  advice: Confirm this short run was expected.
+- id: lab-write
+  kind: open_write
+  severity: 35
+  window: 1
+  count: 1
+  suppress: 1
+  advice: Confirm write access to /tmp/sentinel.test was authorized.
+- id: lab-connect
+  kind: connect_19001
+  severity: 40
+  window: 1
+  count: 1
+  suppress: 1
+  advice: Review the local connection attempt to 127.0.0.1 port 19001.

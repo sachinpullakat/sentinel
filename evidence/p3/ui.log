@@ -1,0 +1,22 @@
+Docker ID prefix ref-e25e7a91
+                                                         ?column?                                                          
+---------------------------------------------------------------------------------------------------------------------------
+ {"Pod": "", "Node": "", "Container": "ref-64aca2e5", "Namespace": ""}
+(1 row)
+
+200 /
+200 /v1/incidents
+200 /v1/events
+200 /v1/history
+200 /v1/agents
+200 /v1/policy
+200 /v1/history
+200 /v1/incidents
+200 /v1/stream
+200 /v1/agents
+200 /v1/history
+200 /v1/incidents
+200 /v1/stream
+live investigation, filter, empty state passed
+ref-64aca2e5
+ref-d4a47316

@@ -1,0 +1,36 @@
+ref-921d0ca7
+WSL2
+2026/12/22 12:38:27 INFO attached
+1797943107.380763569
+1797943168.796793148
+VmHWM:	   24712 kB
+VmRSS:	   20648 kB
+agent CPU ticks (user, system) 95 97
+100
+2026/12/22 12:39:30 INFO observed filtered reserveFailures emitted counts="[24035 33 0 24002]" queueDrops=0
+2026/12/22 12:39:30 INFO agent health="{Policy:0 RingFailures:0 Decoded:24002 Dropped:0 Committed:24002 Unconfirmed:0 Retries:0 Depth:0 Peak:8 Running:false}"
+ count | count |     percentile_disc     |      span       
+-------+-------+-------------------------+-----------------
+ 24002 | 24002 | {127006,350044,3241406} | 00:01:01.397747
+(1 row)
+
+   ?column?    | count | alerts 
+---------------+-------+--------
+ exec          |     1 |      1
+ connect_19001 |  6000 |     62
+ connect_19000 |  6000 |      0
+ exit          |     1 |      0
+ open_write    |  6000 |     62
+ open_read     |  6000 |      0
+(6 rows)
+
+                                                         ?column?                                                          | count 
+---------------------------------------------------------------------------------------------------------------------------+-------
+ {"Pod": "", "Node": "", "Container": "ref-921d0ca7", "Namespace": ""} | 24002
+(1 row)
+
+ risk | status 
+------+--------
+  100 | OPEN
+(1 row)
+

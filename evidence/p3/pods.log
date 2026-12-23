@@ -1,0 +1,34 @@
+pod/test-sentinel-p3-worker unchanged
+pod/test-sentinel-p3-worker condition met
+pod/test-sentinel-p3-control-plane unchanged
+pod/test-sentinel-p3-control-plane condition met
+[{"Expires":1797945609,"Cgroup":9834,"Namespace":"sentinel-lab","Node":"sentinel-p3-worker","Container":"containerd://ref-e1838477","Pod":"test-sentinel-p3-worker"},{"Expires":1797945610,"Cgroup":10050,"Namespace":"sentinel-lab","Node":"sentinel-p3-control-plane","Container":"containerd://ref-3a14887d","Pod":"test-sentinel-p3-control-plane"}]
+daemonset.apps/sentinel-agent patched
+Waiting for daemon set "sentinel-agent" rollout to finish: 0 out of 2 new pods have been updated...
+Waiting for daemon set "sentinel-agent" rollout to finish: 1 out of 2 new pods have been updated...
+Waiting for daemon set "sentinel-agent" rollout to finish: 1 out of 2 new pods have been updated...
+Waiting for daemon set "sentinel-agent" rollout to finish: 1 of 2 updated pods are available...
+daemon set "sentinel-agent" successfully rolled out
+127.0.0.1:19001 - no response
+127.0.0.1:19001 - no response
+NAME                             READY   STATUS    RESTARTS   AGE     IP           NODE                        NOMINATED NODE   READINESS GATES
+pg                               1/1     Running   0          7m52s   [cluster-ip]   sentinel-p3-worker          <none>           <none>
+sentinel-agent-hcp7k             1/1     Running   0          7s      [cluster-ip]   sentinel-p3-worker          <none>           <none>
+sentinel-agent-nzv78             1/1     Running   0          6s      [cluster-ip]   sentinel-p3-control-plane   <none>           <none>
+sentinel-api-868b48c48b-lkzrl    1/1     Running   0          6m51s   [cluster-ip]   sentinel-p3-worker          <none>           <none>
+test-sentinel-p3-control-plane   1/1     Running   0          33s     [cluster-ip]   sentinel-p3-control-plane   <none>           <none>
+test-sentinel-p3-worker          1/1     Running   0          35s     [cluster-ip]   sentinel-p3-worker          <none>           <none>
+[pod/sentinel-agent-hcp7k/agent] 2026/12/22 13:05:15 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:3 Excluded:943 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:946 Dropped:0 Committed:3 Unconfirmed:0 Retries:0 Depth:0 Peak:1 Running:true}"
+[pod/sentinel-agent-hcp7k/agent] 2026/12/22 13:05:17 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:3 Excluded:1335 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:1338 Dropped:0 Committed:3 Unconfirmed:0 Retries:0 Depth:0 Peak:1 Running:true}"
+[pod/sentinel-agent-nzv78/agent] 2026/12/22 13:05:14 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:3 Excluded:471 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:474 Dropped:0 Committed:3 Unconfirmed:0 Retries:0 Depth:0 Peak:1 Running:true}"
+[pod/sentinel-agent-nzv78/agent] 2026/12/22 13:05:16 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:3 Excluded:863 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:866 Dropped:0 Committed:3 Unconfirmed:0 Retries:0 Depth:0 Peak:1 Running:true}"
+                                                                                                 ?column?                                                                                                  | ?column? |   ?column?    | count | alerts 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------+---------------+-------+--------
+ {"Pod": "test-sentinel-p3-control-plane", "Node": "sentinel-p3-control-plane", "Container": "containerd://ref-3a14887d", "Namespace": "sentinel-lab"} | 10050    | connect_19001 |     1 |      1
+ {"Pod": "test-sentinel-p3-control-plane", "Node": "sentinel-p3-control-plane", "Container": "containerd://ref-3a14887d", "Namespace": "sentinel-lab"} | 10050    | exec          |     1 |      1
+ {"Pod": "test-sentinel-p3-control-plane", "Node": "sentinel-p3-control-plane", "Container": "containerd://ref-3a14887d", "Namespace": "sentinel-lab"} | 10050    | exit          |     1 |      1
+ {"Pod": "test-sentinel-p3-worker", "Node": "sentinel-p3-worker", "Container": "containerd://ref-e1838477", "Namespace": "sentinel-lab"}               | 9834     | connect_19001 |     1 |      1
+ {"Pod": "test-sentinel-p3-worker", "Node": "sentinel-p3-worker", "Container": "containerd://ref-e1838477", "Namespace": "sentinel-lab"}               | 9834     | exec          |     3 |      3
+ {"Pod": "test-sentinel-p3-worker", "Node": "sentinel-p3-worker", "Container": "containerd://ref-e1838477", "Namespace": "sentinel-lab"}               | 9834     | exit          |     3 |      3
+(6 rows)
+

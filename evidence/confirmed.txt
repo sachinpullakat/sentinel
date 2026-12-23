@@ -1,0 +1,36 @@
+ref-aa70205f
+WSL2
+2026/12/22 12:31:41 INFO attached
+1797942701.775011973
+1797943009.549996244
+VmHWM:	   23608 kB
+VmRSS:	   21028 kB
+agent CPU ticks (user, system) 560 471
+100
+2026/12/22 12:36:51 INFO observed filtered reserveFailures emitted counts="[129057 9055 0 120002]" queueDrops=0
+2026/12/22 12:36:51 INFO agent health="{RingFailures:0 Decoded:120002 Dropped:0 Committed:120002 Unconfirmed:0 Retries:0 Depth:0 Peak:24 Running:false}"
+ count  | count  |     percentile_disc     |      span       
+--------+--------+-------------------------+-----------------
+ 120002 | 120002 | {125910,407219,4543862} | 00:05:07.796361
+(1 row)
+
+   ?column?    | count | alerts 
+---------------+-------+--------
+ connect_19000 | 30000 |      0
+ connect_19001 | 30000 |    307
+ exec          |     1 |      1
+ exit          |     1 |      0
+ open_read     | 30000 |      0
+ open_write    | 30000 |    307
+(6 rows)
+
+                               ?column?                                | count  
+-----------------------------------------------------------------------+--------
+ {"Pod": "", "Node": "", "Container": "ref-aa70205f", "Namespace": ""} | 120002
+(1 row)
+
+ risk | status 
+------+--------
+  100 | OPEN
+(1 row)
+

@@ -1,0 +1,43 @@
+ref-a13cd07e
+WSL2
+2026/12/22 12:56:28 INFO attached
+1797944188.580906813
+1797944500.183886756
+VmHWM:	   23164 kB
+VmRSS:	   21120 kB
+rchar: 60317154
+wchar: 120132310
+syscr: 27029
+syscw: 7625
+read_bytes: 27684
+write_bytes: 63389696
+cancelled_write_bytes: 0
+agent CPU ticks (user, system) 719 985
+100
+2026/12/22 13:01:42 INFO observed filtered reserveFailures emitted counts="[136985 16983 0 120002]" queueDrops=0
+2026/12/22 13:01:42 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:120002 Excluded:0 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:120002 Dropped:0 Committed:120002 Unconfirmed:0 Retries:0 Depth:0 Peak:30 Running:false}"
+ count  | count  |     percentile_disc      |      span       
+--------+--------+--------------------------+-----------------
+ 120002 | 120002 | {142157,642361,11582070} | 00:05:11.602145
+(1 row)
+
+   ?column?    | count | alerts 
+---------------+-------+--------
+ connect_19000 | 30000 |      0
+ connect_19001 | 30000 |    310
+ exec          |     1 |      1
+ exit          |     1 |      0
+ open_read     | 30000 |      0
+ open_write    | 30000 |    310
+(6 rows)
+
+                                                         ?column?                                                          | count  
+---------------------------------------------------------------------------------------------------------------------------+--------
+ {"Pod": "", "Node": "", "Container": "ref-a13cd07e", "Namespace": ""} | 120002
+(1 row)
+
+ risk | status 
+------+--------
+  100 | OPEN
+(1 row)
+

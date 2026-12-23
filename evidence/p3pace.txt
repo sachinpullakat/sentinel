@@ -1,0 +1,43 @@
+ref-8f40ea5a
+WSL2
+2026/12/22 13:07:17 INFO attached
+1797944837.572066411
+1797944899.331977053
+VmHWM:	   23452 kB
+VmRSS:	   21300 kB
+rchar: 12408394
+wchar: 24293280
+syscr: 5576
+syscw: 1510
+read_bytes: 27684
+write_bytes: 12652544
+cancelled_write_bytes: 0
+agent CPU ticks (user, system) 158 199
+100
+2026/12/22 13:08:20 INFO observed filtered reserveFailures emitted counts="[36430 40 0 36390]" queueDrops=0
+2026/12/22 13:08:20 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:24002 Excluded:12388 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:36390 Dropped:0 Committed:24002 Unconfirmed:0 Retries:0 Depth:0 Peak:28 Running:false}"
+ count | count |     percentile_disc      |      span       
+-------+-------+--------------------------+-----------------
+ 24002 | 24002 | {148108,656927,18074156} | 00:01:01.767903
+(1 row)
+
+   ?column?    | count | alerts 
+---------------+-------+--------
+ exec          |     1 |      1
+ connect_19001 |  6000 |     62
+ connect_19000 |  6000 |      0
+ exit          |     1 |      0
+ open_write    |  6000 |     62
+ open_read     |  6000 |      0
+(6 rows)
+
+                                                         ?column?                                                          | count 
+---------------------------------------------------------------------------------------------------------------------------+-------
+ {"Pod": "", "Node": "", "Container": "ref-8f40ea5a", "Namespace": ""} | 24002
+(1 row)
+
+ risk | status 
+------+--------
+  100 | OPEN
+(1 row)
+

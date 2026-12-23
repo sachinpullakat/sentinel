@@ -1,0 +1,3 @@
+2026/12/22 12:18:00 BTF raw_tp ringbuf supported
+2026/12/22 12:18:00 INFO attached
+2026/12/22 12:18:04 INFO observed filtered reserveFailures emitted counts="[16 12 0 4]" queueDrops=0

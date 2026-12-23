@@ -1,0 +1,20 @@
+fmt
+goos: linux
+goarch: amd64
+pkg: sentinel
+cpu: x86-64 lab
+BenchmarkApply-14    	 4007743	       273.0 ns/op	     278 B/op	       3 allocs/op
+BenchmarkApply-14    	 4738832	       255.2 ns/op	     278 B/op	       3 allocs/op
+BenchmarkApply-14    	 4547218	       261.6 ns/op	     278 B/op	       3 allocs/op
+PASS
+ok  	sentinel	3.510s
+append
+goos: linux
+goarch: amd64
+pkg: sentinel
+cpu: x86-64 lab
+BenchmarkApply-14    	 6322180	       183.0 ns/op	     278 B/op	       3 allocs/op
+BenchmarkApply-14    	 6953230	       179.1 ns/op	     278 B/op	       3 allocs/op
+BenchmarkApply-14    	 6506805	       181.2 ns/op	     278 B/op	       3 allocs/op
+PASS
+ok  	sentinel	3.597s

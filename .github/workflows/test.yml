@@ -1,0 +1,24 @@
+name: linux
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan checked-out files for secrets
+        run: docker run --rm --network none --read-only --cap-drop ALL -v "$PWD:/repo:ro" zricethezav/gitleaks@sha256:e1b35e12a8c6fa8901f060459cfb6b2fc4c484d3afbe3b029733a3bbfab07055 dir /repo --redact --no-banner
+      - run: docker build -t sentinel-tools -f Dockerfile.tools .
+      - run: docker run --rm -v "$PWD:/src" sentinel-tools sh -ec 'make sensor; test -z "$(gofmt -l *.go)"; go vet ./...; make test; go build -o sentinel-bin .'
+      - run: docker build -t sentinel:local .
+      - name: Isolated PostgreSQL integration
+        run: |
+          db=$(docker run -d --rm --network none -e POSTGRES_HOST_AUTH_METHOD=trust postgres:16-alpine)
+          trap 'docker stop "$db"' EXIT
+          for i in {1..30}; do docker exec "$db" pg_isready -U postgres && break || sleep 1; done
+          docker run --rm --network container:$db -v "$PWD:/src" -e SENTINEL_TEST_DB=isolated -e DATABASE_URL=postgres://postgres@127.0.0.1/postgres?sslmode=disable sentinel-tools go test -race -cover ./...
+      - run: npm install --no-save playwright-core && CHANNEL=chrome node scripts/browser.cjs
+      - run: docker run --rm -v "$PWD:/src" sentinel-tools sh -ec 'go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...'
+
+

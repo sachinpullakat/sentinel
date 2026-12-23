@@ -1,0 +1,104 @@
+[
+  {
+    "Name": "write again at boundary",
+    "Kinds": [
+      "open_write",
+      "open_write"
+    ],
+    "Times": [
+      1,
+      1000000001
+    ],
+    "Want": 2
+  },
+  {
+    "Name": "prior image too old",
+    "Kinds": [
+      "normal",
+      "exit"
+    ],
+    "Times": [
+      1,
+      10000000002
+    ],
+    "Want": 0
+  },
+  {
+    "Name": "exit at inclusive boundary",
+    "Kinds": [
+      "normal",
+      "exit"
+    ],
+    "Times": [
+      1,
+      10000000001
+    ],
+    "Want": 1
+  },
+  {
+    "Name": "interleaved fork burst",
+    "Kinds": [
+      "fork",
+      "open_read",
+      "fork"
+    ],
+    "Times": [
+      1,
+      2,
+      5000000001
+    ],
+    "Want": 1
+  },
+  {
+    "Name": "separate fork windows",
+    "Kinds": [
+      "fork",
+      "connect_19000",
+      "fork"
+    ],
+    "Times": [
+      1,
+      2,
+      5000000002
+    ],
+    "Want": 0
+  },
+  {
+    "Name": "different policy same instant",
+    "Kinds": [
+      "open_write",
+      "connect_19001"
+    ],
+    "Times": [
+      4,
+      4
+    ],
+    "Want": 2
+  },
+  {
+    "Name": "approved interleave",
+    "Kinds": [
+      "normal",
+      "connect_19000",
+      "open_read"
+    ],
+    "Times": [
+      1,
+      2,
+      3
+    ],
+    "Want": 0
+  },
+  {
+    "Name": "late write",
+    "Kinds": [
+      "open_read",
+      "open_write"
+    ],
+    "Times": [
+      5,
+      4
+    ],
+    "Want": 1
+  }
+]

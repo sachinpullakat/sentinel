@@ -1,0 +1,5 @@
+2026/12/22 13:07:09 INFO attached
+2026/12/22 13:07:09 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:0 Excluded:0 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:0 Dropped:0 Committed:0 Unconfirmed:0 Retries:0 Depth:0 Peak:0 Running:true}"
+2026/12/22 13:07:11 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:40002 Excluded:388 Segments:115 SpoolBytes:7386465 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:40390 Dropped:0 Committed:25376 Unconfirmed:0 Retries:0 Depth:0 Peak:398 Running:true}"
+2026/12/22 13:07:12 INFO observed filtered reserveFailures emitted counts="[40617 31 0 40586]" queueDrops=0
+2026/12/22 13:07:12 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:40002 Excluded:584 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:40586 Dropped:0 Committed:40002 Unconfirmed:0 Retries:0 Depth:0 Peak:398 Running:false}"

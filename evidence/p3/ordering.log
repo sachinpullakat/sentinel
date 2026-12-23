@@ -1,0 +1,73 @@
+=== RUN   TestRecorded
+    engine_test.go:43: 0 exec launch launch 30
+    engine_test.go:43: 1 fork   30
+    engine_test.go:43: 2 fork burst burst 90
+    engine_test.go:43: 3 exit lifecycle lifecycle 100
+--- PASS: TestRecorded (0.01s)
+=== RUN   TestControls
+    engine_test.go:67: ordinary 0 0
+    engine_test.go:67: single 0 0
+    engine_test.go:67: launch 1 1
+    engine_test.go:67: burst 1 1
+    engine_test.go:67: expired 0 0
+    engine_test.go:67: sequence 1 1
+--- PASS: TestControls (0.02s)
+=== RUN   TestReuse
+--- PASS: TestReuse (0.00s)
+=== RUN   TestInvalid
+--- PASS: TestInvalid (0.00s)
+=== RUN   TestDecode
+--- PASS: TestDecode (0.00s)
+=== RUN   TestQueue
+--- PASS: TestQueue (0.00s)
+=== RUN   TestAuth
+--- PASS: TestAuth (0.00s)
+=== RUN   TestLatency
+    engine_test.go:167: ns p50 p95 p99 165 237 1522
+--- PASS: TestLatency (0.01s)
+=== RUN   TestHoldout
+    holdout_test.go:49: write again at boundary expected 2 observed 2
+    holdout_test.go:49: prior image too old expected 0 observed 0
+    holdout_test.go:49: exit at inclusive boundary expected 1 observed 1
+    holdout_test.go:49: interleaved fork burst expected 1 observed 1
+    holdout_test.go:49: separate fork windows expected 0 observed 0
+    holdout_test.go:49: different policy same instant expected 2 observed 2
+    holdout_test.go:49: approved interleave expected 0 observed 0
+    holdout_test.go:49: late write expected 1 observed 1
+    holdout_test.go:54: tp fp tn fn 5 0 3 0
+--- PASS: TestHoldout (0.02s)
+=== RUN   TestLateWrite
+--- PASS: TestLateWrite (0.00s)
+=== RUN   TestLabels
+    phase_test.go:39: normal 0 0
+    phase_test.go:39: unexpected 1 1
+    phase_test.go:39: read 0 0
+    phase_test.go:39: write 1 1
+    phase_test.go:39: approved 0 0
+    phase_test.go:39: unexpected port 1 1
+    phase_test.go:39: dedup 1 1
+    phase_test.go:39: mixed quiet 0 0
+    phase_test.go:39: sequence 2 2
+    phase_test.go:39: single fork 0 0
+    phase_test.go:39: burst 1 1
+    phase_test.go:39: exit alone 0 0
+--- PASS: TestLabels (0.05s)
+=== RUN   TestLineage
+--- PASS: TestLineage (0.00s)
+=== RUN   TestConfig
+--- PASS: TestConfig (0.01s)
+=== RUN   TestLabDB
+    phase_test.go:105: requires disposable postgres
+--- SKIP: TestLabDB (0.00s)
+=== RUN   FuzzDecode
+=== RUN   FuzzDecode/seed#0
+=== RUN   FuzzDecode/seed#1
+--- PASS: FuzzDecode (0.00s)
+    --- PASS: FuzzDecode/seed#0 (0.00s)
+    --- PASS: FuzzDecode/seed#1 (0.00s)
+=== RUN   FuzzPolicy
+=== RUN   FuzzPolicy/seed#0
+--- PASS: FuzzPolicy (0.00s)
+    --- PASS: FuzzPolicy/seed#0 (0.00s)
+PASS
+ok  	sentinel	0.145s

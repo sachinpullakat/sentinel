@@ -1,0 +1,16 @@
+<style>
+body{max-width:1200px;padding:3vw 5vw 5vw;background:radial-gradient(ellipse at top right,#0e2931,transparent 50%),#081117}a{color:#6ae5d3;text-underline-offset:4px}header{gap:14px}#mode{border:1px solid #287369;padding:7px 12px;border-radius:5px;letter-spacing:.3px;font-size:14px}#statusLine{max-width:740px}article{min-width:150px}nav{display:flex;gap:20px;flex-wrap:wrap}h1{letter-spacing:-1px}h2{font-size:20px;margin:25px 0 12px}summary{list-style:none}summary:before{content:'+';color:#56dfcc}details[open] summary:before{content:'−'}summary b{min-width:66px}summary code{color:#d3e5ea}#proof{margin-top:32px;border-top:1px solid #28404a}#proof section{align-items:stretch}#proof article{min-width:240px}#proof b{line-height:1.25}#proof small{color:#b2c4d0}progress{display:block;width:100%;height:13px;accent-color:#54dec6;margin:8px 0}#proof h3{margin:0 0 10px;color:white}footer{margin-top:24px}*:focus-visible{outline:2px solid #54dec6}body{overflow-wrap:anywhere}@media(max-width:650px){body{padding:18px}section{gap:8px}article{min-width:42%;padding:12px}header strong{font-size:17px}#mode{font-size:12px}summary{gap:8px}details{padding:12px}summary small{width:100%}h1{margin:22px 0 8px}}
+</style>
+<div id="proof">
+<h2>Engineering results</h2>
+<section>
+<article><h3>Stability run</h3><b>450,006</b>distinct records persisted in 30 min 30 s. No drops were observed in this paced workload.</article>
+<article><h3>Kernel to rule evaluation</h3><b>461 µs</b>P95 across the stability run. Median 151 µs · P99 3,983 µs. Excludes database persistence.</article>
+<article><h3>Database pause</h3><small>Queue only · 132 / 486 retained</small><progress aria-label="Queue only" value="132" max="486"></progress><small>Disk buffer · 486 / 486 retained</small><progress aria-label="With buffer" value="486" max="486"></progress></article>
+</section>
+<p>These measurements come from separate controlled runs. The four events above are a short investigation sample.</p>
+<details><summary>Detection rules and ordering</summary><p>Launch flags the named test executable. Burst flags two forks within five seconds. Lifecycle flags exit within ten seconds of execution. Select an event above to see the matching advice. The score adds rule weights up to 100. It measures policy priority, not compromise probability.</p><p>The expanded tests classified 34 of 35 scenarios correctly. One file write arrived beyond the 5 ms allowance.</p></details>
+<details><summary>Kubernetes attribution</summary><p>Two separate workload pods made loopback connection attempts on different kind nodes. Both raised alerts. Each agent joined the kernel cgroup to an administrator-supplied inventory entry valid for 15 minutes. The nodes shared one Linux kernel. The lifecycle trace above was recorded outside that cluster.</p></details>
+<details><summary>How events reach the dashboard</summary><p>Linux tracepoints → eBPF ring buffer → Go decoder → event-time correlation → checksummed disk batches → PostgreSQL → authenticated investigation API.</p><p>This page contains only a local copy of sanitized evidence. No agent or database runs here.</p></details>
+<footer><nav><a href="https://github.com/sachinpullakat/sentinel">Source on GitHub ↗</a><a href="https://github.com/sachinpullakat/sentinel/blob/main/CASE_STUDIES.md">Engineering case studies ↗</a></nav></footer>
+</div>

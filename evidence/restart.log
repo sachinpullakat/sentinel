@@ -1,0 +1,15 @@
+2026/12/22 12:40:08 INFO attached
+2026/12/22 12:40:10 INFO agent health="{Policy:0 RingFailures:0 Decoded:0 Dropped:0 Committed:0 Unconfirmed:0 Retries:0 Depth:0 Peak:0 Running:true}"
+[{"run":"ref-f9c2be10-","seen":"2026-12-22T12:40:10.055762+00:00","stats":{"Peak": 0, "Depth": 0, "Policy": 0, "Decoded": 0, "Dropped": 0, "Retries": 0, "Running": true, "Committed": 0, "Unconfirmed": 0, "RingFailures": 0},"active":true}]
+2026/12/22 12:40:12 INFO agent health="{Policy:0 RingFailures:0 Decoded:84 Dropped:0 Committed:84 Unconfirmed:0 Retries:0 Depth:0 Peak:4 Running:true}"
+2026/12/22 12:40:14 INFO observed filtered reserveFailures emitted counts="[141 57 0 84]" queueDrops=0
+2026/12/22 12:40:14 INFO agent health="{Policy:0 RingFailures:0 Decoded:84 Dropped:0 Committed:84 Unconfirmed:0 Retries:0 Depth:0 Peak:4 Running:false}"
+2026/12/22 12:40:14 INFO attached
+2026/12/22 12:40:16 INFO agent health="{Policy:0 RingFailures:0 Decoded:0 Dropped:0 Committed:0 Unconfirmed:0 Retries:0 Depth:0 Peak:0 Running:true}"
+[{"run":"ref-97537fc7-","seen":"2026-12-22T12:40:16.269252+00:00","stats":{"Peak": 0, "Depth": 0, "Policy": 0, "Decoded": 0, "Dropped": 0, "Retries": 0, "Running": true, "Committed": 0, "Unconfirmed": 0, "RingFailures": 0},"active":true}, 
+ {"run":"ref-f9c2be10-","seen":"2026-12-22T12:40:14.186459+00:00","stats":{"Peak": 4, "Depth": 0, "Policy": 0, "Decoded": 84, "Dropped": 0, "Retries": 0, "Running": false, "Committed": 84, "Unconfirmed": 0, "RingFailures": 0},"active":false}]
+2026/12/22 12:40:18 INFO agent health="{Policy:0 RingFailures:0 Decoded:84 Dropped:0 Committed:84 Unconfirmed:0 Retries:0 Depth:0 Peak:4 Running:true}"
+2026/12/22 12:40:20 INFO observed filtered reserveFailures emitted counts="[143 59 0 84]" queueDrops=0
+2026/12/22 12:40:20 INFO agent health="{Policy:0 RingFailures:0 Decoded:84 Dropped:0 Committed:84 Unconfirmed:0 Retries:0 Depth:0 Peak:4 Running:false}"
+[{"run":"ref-97537fc7-","seen":"2026-12-22T12:40:20.436854+00:00","stats":{"Peak": 4, "Depth": 0, "Policy": 0, "Decoded": 84, "Dropped": 0, "Retries": 0, "Running": false, "Committed": 84, "Unconfirmed": 0, "RingFailures": 0},"active":false}, 
+ {"run":"ref-f9c2be10-","seen":"2026-12-22T12:40:14.186459+00:00","stats":{"Peak": 4, "Depth": 0, "Policy": 0, "Decoded": 84, "Dropped": 0, "Retries": 0, "Running": false, "Committed": 84, "Unconfirmed": 0, "RingFailures": 0},"active":false}]

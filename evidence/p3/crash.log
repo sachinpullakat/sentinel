@@ -1,0 +1,45 @@
+ref-918122eb
+881794	/tmp/sentinel-spool
+66
+VmRSS:	   20964 kB
+2026/12/22 13:01:59 INFO attached
+2026/12/22 13:01:59 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:0 Excluded:0 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:0 Dropped:0 Committed:0 Unconfirmed:0 Retries:0 Depth:0 Peak:0 Running:true}"
+2026/12/22 13:02:01 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:0 Excluded:0 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:0 Dropped:0 Committed:0 Unconfirmed:0 Retries:0 Depth:0 Peak:0 Running:true}"
+2026/12/22 13:02:05 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:1489 Excluded:0 Segments:51 SpoolBytes:680892 Quota:67108864 DBReady:false Policy:0 RingFailures:0 Decoded:1493 Dropped:0 Committed:0 Unconfirmed:0 Retries:0 Depth:4 Peak:9 Running:true}"
+2026/12/22 13:02:09 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:2002 Excluded:0 Segments:66 SpoolBytes:877698 Quota:67108864 DBReady:false Policy:0 RingFailures:0 Decoded:2002 Dropped:0 Committed:0 Unconfirmed:0 Retries:1 Depth:0 Peak:9 Running:true}"
+ref-918122eb
+Recovery observed after 522 ms including polling
+2026/12/22 13:02:11 INFO attached
+2026/12/22 13:02:14 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:0 Excluded:0 Segments:66 SpoolBytes:877698 Quota:67108864 DBReady:false Policy:0 RingFailures:0 Decoded:0 Dropped:0 Committed:0 Unconfirmed:0 Retries:0 Depth:0 Peak:0 Running:true}"
+2026/12/22 13:02:17 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:0 Excluded:0 Segments:66 SpoolBytes:877698 Quota:67108864 DBReady:false Policy:0 RingFailures:0 Decoded:0 Dropped:0 Committed:0 Unconfirmed:0 Retries:1 Depth:0 Peak:0 Running:true}"
+2026/12/22 13:02:19 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:0 Excluded:0 Segments:56 SpoolBytes:742115 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:0 Dropped:0 Committed:309 Unconfirmed:0 Retries:2 Depth:0 Peak:0 Running:true}"
+2026/12/22 13:02:20 INFO observed filtered reserveFailures emitted counts="[336 336 0 0]" queueDrops=0
+2026/12/22 13:02:20 INFO agent health="{Late:0 Expired:0 Duplicates:0 Durable:0 Excluded:0 Segments:0 SpoolBytes:0 Quota:67108864 DBReady:true Policy:0 RingFailures:0 Decoded:0 Dropped:0 Committed:2002 Unconfirmed:0 Retries:2 Depth:0 Peak:0 Running:false}"
+4096	/tmp/sentinel-spool
+ count | count |     percentile_disc     |      span       
+-------+-------+-------------------------+-----------------
+  2002 |  2002 | {137103,490028,1600077} | 00:00:00.234443
+(1 row)
+
+   ?column?    | count | alerts 
+---------------+-------+--------
+ open_read     |   500 |      0
+ exec          |     1 |      1
+ connect_19001 |   500 |      3
+ exit          |     1 |      0
+ connect_19000 |   500 |      0
+ open_write    |   500 |      3
+(6 rows)
+
+                         ?column?                          | count 
+-----------------------------------------------------------+-------
+ {"Pod": "", "Node": "", "Container": "", "Namespace": ""} |  2002
+(1 row)
+
+ risk | status 
+------+--------
+  100 | OPEN
+(1 row)
+
+ref-af87d47f
+ref-918122eb

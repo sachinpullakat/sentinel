@@ -1,0 +1,4 @@
+2026/12/22 12:31:08 INFO attached
+2026/12/22 12:31:10 INFO agent health="{RingFailures:0 Decoded:6002 Dropped:0 Committed:6002 Unconfirmed:0 Retries:0 Depth:0 Peak:193 Running:true}"
+2026/12/22 12:31:10 INFO observed filtered reserveFailures emitted counts="[6029 27 0 6002]" queueDrops=0
+2026/12/22 12:31:10 INFO agent health="{RingFailures:0 Decoded:6002 Dropped:0 Committed:6002 Unconfirmed:0 Retries:0 Depth:0 Peak:193 Running:false}"

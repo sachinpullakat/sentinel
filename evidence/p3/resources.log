@@ -1,0 +1,11 @@
+NAME                            DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR                                                       AGE    CONTAINERS   IMAGES               SELECTOR
+daemonset.apps/sentinel-agent   2         2         2       2            2           kubernetes.io/arch=amd64,kubernetes.io/os=linux,sentinel-lab=true   7m3s   agent        sentinel:inventory   app=sentinel-agent
+
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES           SELECTOR
+deployment.apps/sentinel-api   1/1     1            1           7m3s   api          sentinel:local   app=sentinel-api
+
+NAME                        TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE    SELECTOR
+service/sentinel-postgres   ClusterIP   [cluster-ip]   <none>        5432/TCP   7m3s   app=sentinel-postgres
+
+NAME                                               POD-SELECTOR     AGE
+networkpolicy.networking.k8s.io/sentinel-private   suite=sentinel   7m3s

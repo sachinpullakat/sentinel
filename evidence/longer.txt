@@ -1,0 +1,10 @@
+WSL2
+2026/12/22 12:24:43 INFO attached
+1797942283.302078820
+1797942592.116867152
+VmHWM:	   24340 kB
+VmRSS:	   21192 kB
+agent CPU ticks (user, system) 545 558
+100
+2026/12/22 12:29:54 INFO observed filtered reserveFailures emitted counts="[157545 37543 0 120002]" queueDrops=0
+2026/12/22 12:29:54 INFO agent health="{Decoded:120002 Dropped:0 Committed:120002 Unconfirmed:0 Retries:0 Depth:0 Peak:35 Running:false}"

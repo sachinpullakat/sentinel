@@ -1,0 +1,40 @@
+=== RUN   TestV3
+    v3_test.go:79: named image 1 1
+    v3_test.go:79: ordinary image 0 0
+    v3_test.go:79: exit alone 0 0
+    v3_test.go:79: short life 1 1
+    v3_test.go:79: exit before image 1 1
+    v3_test.go:79: same timestamp 0 0
+    v3_test.go:79: long life 0 0
+    v3_test.go:79: opposite order 0 0
+    v3_test.go:79: foreign prerequisite 0 0
+    v3_test.go:79: second exit suppressed 1 1
+    v3_test.go:79: read only 0 0
+    v3_test.go:79: write 1 1
+    v3_test.go:79: write behind read 1 1
+    v3_test.go:79: write beyond lateness 1 0
+    v3_test.go:79: repeated within suppression 1 1
+    v3_test.go:79: new period 2 2
+    v3_test.go:79: equal times different groups 2 2
+    v3_test.go:79: approved 0 0
+    v3_test.go:79: unexpected 1 1
+    v3_test.go:79: late unexpected 1 1
+    v3_test.go:79: duplicate connection 1 1
+    v3_test.go:79: approved interleaved 1 1
+    v3_test.go:79: cross group suppression 2 2
+    v3_test.go:79: single fork 0 0
+    v3_test.go:79: duplicate fork 0 0
+    v3_test.go:79: reversed burst 1 1
+    v3_test.go:79: foreign fork 0 0
+    v3_test.go:79: window exceeded 0 0
+    v3_test.go:79: inclusive window 1 1
+    v3_test.go:79: competing policies 2 2
+    v3_test.go:79: normal interleave 0 0
+    v3_test.go:79: long expiration 2 2
+    v3_test.go:79: known parent 1 1
+    v3_test.go:79: unknown parent 0 0
+    v3_test.go:79: other workload parent 0 0
+    v3_test.go:84: TP FP TN FN map[all:[19 0 15 1] ancestry:[1 0 2 0] burst:[2 0 4 0] file:[5 0 1 1] mixed:[2 0 1 0] network:[5 0 1 0] process:[1 0 2 0] sequence:[3 0 4 0]]
+--- PASS: TestV3 (0.11s)
+PASS
+ok  	sentinel	0.112s

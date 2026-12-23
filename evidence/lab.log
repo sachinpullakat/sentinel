@@ -1,0 +1,8 @@
+sha256:ref-c5275c4c
+clang -O2 -g -target bpf -I/usr/include/x86_64-linux-gnu -c bpf/lab.c -o lab.o
+ok  	sentinel	1.091s	coverage: 31.9% of statements
+{"NS":ref-d3bee96d,"Start":ref-05e6be7c,"ParentStart":ref-7669fb8d,"Cgroup":2254,"PID":1552,"Parent":1517,"UID":0,"GID":0,"Kind":"exec","Comm":"sentinel-lab","Source":"kernel","Group":"1552/ref-05e6be7c","Alerts":[{"ID":"launch","Kind":"exec","Comm":"sentinel-lab","After":"","Advice":"Verify the lab invocation and parent.","Severity":30,"Count":1,"Window":5,"Suppress":2}],"Risk":30,"Ancestors":["1517/ref-7669fb8d"]}
+{"NS":ref-50779580,"Start":ref-965527b6,"ParentStart":ref-05e6be7c,"Cgroup":2254,"PID":1553,"Parent":1552,"UID":0,"GID":0,"Kind":"fork","Comm":"sentinel-lab","Source":"kernel","Group":"1552/ref-05e6be7c","Alerts":null,"Risk":30,"Ancestors":["1552/ref-05e6be7c","1517/ref-7669fb8d"]}
+{"NS":ref-8959a0c1,"Start":ref-e6e0a9a2,"ParentStart":ref-05e6be7c,"Cgroup":2254,"PID":1554,"Parent":1552,"UID":0,"GID":0,"Kind":"fork","Comm":"sentinel-lab","Source":"kernel","Group":"1552/ref-05e6be7c","Alerts":[{"ID":"burst","Kind":"fork","Comm":"sentinel-lab","After":"","Advice":"Review child creation against the expected two forks.","Severity":60,"Count":2,"Window":5,"Suppress":5}],"Risk":90,"Ancestors":["1552/ref-05e6be7c","1517/ref-7669fb8d"]}
+{"NS":ref-4b2f0e40,"Start":ref-05e6be7c,"ParentStart":ref-7669fb8d,"Cgroup":2254,"PID":1552,"Parent":1517,"UID":0,"GID":0,"Kind":"exit","Comm":"sentinel-lab","Source":"kernel","Group":"1552/ref-05e6be7c","Alerts":[{"ID":"lifecycle","Kind":"exit","Comm":"","After":"exec","Advice":"Confirm this short run was expected.","Severity":20,"Count":1,"Window":10,"Suppress":1}],"Risk":100,"Ancestors":["1517/ref-7669fb8d"]}
+ref-b4221699

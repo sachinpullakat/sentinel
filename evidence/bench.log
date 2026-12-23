@@ -1,0 +1,12 @@
+goos: linux
+goarch: amd64
+pkg: sentinel
+cpu: x86-64 lab
+BenchmarkDecode-14    	245135395	         4.924 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecode-14    	246183244	         4.971 ns/op	       0 B/op	       0 allocs/op
+BenchmarkDecode-14    	240397497	         4.951 ns/op	       0 B/op	       0 allocs/op
+BenchmarkApply-14     	 4730346	       247.4 ns/op	     270 B/op	       3 allocs/op
+BenchmarkApply-14     	 4834269	       254.3 ns/op	     270 B/op	       3 allocs/op
+BenchmarkApply-14     	 4702410	       248.6 ns/op	     270 B/op	       3 allocs/op
+PASS
+ok  	sentinel	7.226s

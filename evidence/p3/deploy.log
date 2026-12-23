@@ -1,0 +1,19 @@
+secret/pg created
+secret/sentinel-agent-db created
+secret/sentinel-api created
+pod/pg created
+error: timed out waiting for the condition on pods/pg
+serviceaccount/sentinel created
+daemonset.apps/sentinel-agent created
+deployment.apps/sentinel-api created
+networkpolicy.networking.k8s.io/sentinel-private created
+service/sentinel-postgres created
+Waiting for daemon set "sentinel-agent" rollout to finish: 0 of 2 updated pods are available...
+Waiting for daemon set "sentinel-agent" rollout to finish: 1 of 2 updated pods are available...
+daemon set "sentinel-agent" successfully rolled out
+deployment "sentinel-api" successfully rolled out
+NAME                            READY   STATUS    RESTARTS   AGE   IP           NODE                        NOMINATED NODE   READINESS GATES
+pg                              1/1     Running   0          89s   [cluster-ip]   sentinel-p3-worker          <none>           <none>
+sentinel-agent-5wxsl            1/1     Running   0          28s   [cluster-ip]   sentinel-p3-control-plane   <none>           <none>
+sentinel-agent-xwd9k            1/1     Running   0          28s   [cluster-ip]   sentinel-p3-worker          <none>           <none>
+sentinel-api-868b48c48b-lkzrl   1/1     Running   0          28s   [cluster-ip]   sentinel-p3-worker          <none>           <none>

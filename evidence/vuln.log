@@ -1,0 +1,458 @@
+=== Symbol Results ===
+
+Vulnerability #1: GO-2026-7052
+    Excessive CPU usage in ReverseProxy when forwarding many trailers in
+    net/http/httputil
+  More info: https://pkg.go.dev/vuln/GO-2026-7052
+  Standard library
+    Found in: net/http@go1.25.14
+    Fixed in: net/http@go1.26.12
+    Example traces found:
+      #1: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe, which eventually calls http.http2responseWriterState.writeChunk
+      #2: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe, which eventually calls http.http2responseWriterState.writeChunk
+
+Vulnerability #2: GO-2026-6859
+    HTTP/1 server crash due to MaxBytesReader header race in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6859
+  Standard library
+    Found in: net/http@go1.25.14
+    Fixed in: net/http@go1.26.11
+    Example traces found:
+      #1: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.CanonicalHeaderKey
+      #2: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.Header.Del
+      #3: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.Header.Get
+      #4: service.go:86:14: sentinel.serve calls http.ServeMux.HandleFunc
+      #5: service.go:132:35: sentinel.serve calls http.Server.Close
+      #6: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe
+      #7: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.body.Read
+      #8: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyEOFSignal.Read
+      #9: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyLocked.Read
+      #10: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.checkConnErrorWriter.Write
+      #11: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.chunkWriter.Write
+      #12: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.connReader.Read
+      #13: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.expectContinueReader.Read
+      #14: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.loggingConn.Read
+      #15: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.loggingConn.Write
+      #16: service.go:51:17: sentinel.replay calls json.Decoder.Decode, which eventually calls http.maxBytesReader.Read
+      #17: service.go:80:2: sentinel.serve calls pgxpool.Pool.Close, which eventually calls http.onceCloseListener.Close
+      #18: sensor_linux.go:29:38: sentinel.sensor calls ebpf.LoadCollectionSpec, which eventually calls http.response.Write
+      #19: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.response.WriteString
+
+Vulnerability #3: GO-2026-6809
+    Distrust compromised intermediate certificates in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-6809
+  Standard library
+    Found in: crypto/x509@go1.25.14
+    Fixed in: crypto/x509@go1.26.10
+    Example traces found:
+      #1: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe, which eventually calls x509.Certificate.Verify
+
+Vulnerability #4: GO-2026-6629
+    Panic parsing crafted input in x/text/secure/precis in golang.org/x/text
+  More info: https://pkg.go.dev/vuln/GO-2026-6629
+  Module: golang.org/x/text
+    Found in: golang.org/x/text@v0.24.0
+    Fixed in: golang.org/x/text@v0.41.0
+    Example traces found:
+      #1: service.go:39:20: sentinel.replay calls pgxpool.Pool.Exec, which eventually calls precis.Profile.Bytes
+
+Vulnerability #5: GO-2026-6617
+    HTTP/2 server crash due to HPACK encoder race in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6617
+  Standard library
+    Found in: net/http@go1.25.14
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: service.go:86:14: sentinel.serve calls http.ServeMux.HandleFunc
+      #2: service.go:86:14: sentinel.serve calls http.ServeMux.HandleFunc
+      #3: service.go:132:35: sentinel.serve calls http.Server.Close
+      #4: service.go:132:35: sentinel.serve calls http.Server.Close
+      #5: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe
+      #6: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe
+      #7: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.body.Read
+      #8: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.body.Read
+      #9: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyEOFSignal.Read
+      #10: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyEOFSignal.Read
+      #11: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyLocked.Read
+      #12: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyLocked.Read
+      #13: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.checkConnErrorWriter.Write
+      #14: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.checkConnErrorWriter.Write
+      #15: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.chunkWriter.Write
+      #16: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.chunkWriter.Write
+      #17: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.connReader.Read
+      #18: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.connReader.Read
+      #19: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.expectContinueReader.Read
+      #20: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.expectContinueReader.Read
+      #21: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2ConnectionError.Error
+      #22: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2ConnectionError.Error
+      #23: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #24: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #25: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #26: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #27: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #28: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #29: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #30: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #31: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #32: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #33: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #34: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #35: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2StreamError.Error
+      #36: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2StreamError.Error
+      #37: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #38: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #39: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2chunkWriter.Write
+      #40: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2chunkWriter.Write
+      #41: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2connError.Error
+      #42: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2connError.Error
+      #43: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2duplicatePseudoHeaderError.Error
+      #44: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2duplicatePseudoHeaderError.Error
+      #45: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldNameError.Error
+      #46: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldNameError.Error
+      #47: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldValueError.Error
+      #48: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldValueError.Error
+      #49: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2pseudoHeaderError.Error
+      #50: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2pseudoHeaderError.Error
+      #51: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2requestBody.Read
+      #52: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2requestBody.Read
+      #53: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.Write
+      #54: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.Write
+      #55: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.WriteString
+      #56: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.WriteString
+      #57: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #58: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #59: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.loggingConn.Read
+      #60: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.loggingConn.Read
+      #61: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.loggingConn.Write
+      #62: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.loggingConn.Write
+      #63: service.go:51:17: sentinel.replay calls json.Decoder.Decode, which eventually calls http.maxBytesReader.Read
+      #64: service.go:51:17: sentinel.replay calls json.Decoder.Decode, which eventually calls http.maxBytesReader.Read
+      #65: service.go:80:2: sentinel.serve calls pgxpool.Pool.Close, which eventually calls http.onceCloseListener.Close
+      #66: service.go:80:2: sentinel.serve calls pgxpool.Pool.Close, which eventually calls http.onceCloseListener.Close
+      #67: sensor_linux.go:29:38: sentinel.sensor calls ebpf.LoadCollectionSpec, which eventually calls http.response.Write
+      #68: sensor_linux.go:29:38: sentinel.sensor calls ebpf.LoadCollectionSpec, which eventually calls http.response.Write
+      #69: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.response.WriteString
+      #70: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.response.WriteString
+
+Vulnerability #6: GO-2026-6613
+    HTTP/1 server connection desynchronization after 2xx CONNECT response in
+    net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6613
+  Standard library
+    Found in: net/http@go1.25.14
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.CanonicalHeaderKey
+      #2: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.Header.Del
+      #3: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.Header.Get
+      #4: service.go:86:14: sentinel.serve calls http.ServeMux.HandleFunc
+      #5: service.go:132:35: sentinel.serve calls http.Server.Close
+      #6: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe
+      #7: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.body.Read
+      #8: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyEOFSignal.Read
+      #9: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyLocked.Read
+      #10: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.checkConnErrorWriter.Write
+      #11: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.chunkWriter.Write
+      #12: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.connReader.Read
+      #13: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.expectContinueReader.Read
+      #14: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.loggingConn.Read
+      #15: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.loggingConn.Write
+      #16: service.go:51:17: sentinel.replay calls json.Decoder.Decode, which eventually calls http.maxBytesReader.Read
+      #17: service.go:80:2: sentinel.serve calls pgxpool.Pool.Close, which eventually calls http.onceCloseListener.Close
+      #18: sensor_linux.go:29:38: sentinel.sensor calls ebpf.LoadCollectionSpec, which eventually calls http.response.Write
+      #19: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.response.WriteString
+
+Vulnerability #7: GO-2026-6612
+    Double flow control refund on HTTP/2 server streams in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6612
+  Standard library
+    Found in: net/http@go1.25.14
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: service.go:86:14: sentinel.serve calls http.ServeMux.HandleFunc
+      #2: service.go:86:14: sentinel.serve calls http.ServeMux.HandleFunc
+      #3: service.go:132:35: sentinel.serve calls http.Server.Close
+      #4: service.go:132:35: sentinel.serve calls http.Server.Close
+      #5: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe
+      #6: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe
+      #7: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.body.Read
+      #8: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.body.Read
+      #9: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyEOFSignal.Read
+      #10: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyEOFSignal.Read
+      #11: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyLocked.Read
+      #12: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyLocked.Read
+      #13: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.checkConnErrorWriter.Write
+      #14: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.checkConnErrorWriter.Write
+      #15: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.chunkWriter.Write
+      #16: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.chunkWriter.Write
+      #17: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.connReader.Read
+      #18: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.connReader.Read
+      #19: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.expectContinueReader.Read
+      #20: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.expectContinueReader.Read
+      #21: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2ConnectionError.Error
+      #22: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2ConnectionError.Error
+      #23: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #24: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #25: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #26: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #27: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #28: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #29: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #30: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #31: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #32: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #33: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #34: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #35: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2StreamError.Error
+      #36: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2StreamError.Error
+      #37: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #38: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #39: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2chunkWriter.Write
+      #40: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2chunkWriter.Write
+      #41: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2connError.Error
+      #42: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2connError.Error
+      #43: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2duplicatePseudoHeaderError.Error
+      #44: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2duplicatePseudoHeaderError.Error
+      #45: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldNameError.Error
+      #46: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldNameError.Error
+      #47: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldValueError.Error
+      #48: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldValueError.Error
+      #49: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2pseudoHeaderError.Error
+      #50: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2pseudoHeaderError.Error
+      #51: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2requestBody.Read
+      #52: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2requestBody.Read
+      #53: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.Write
+      #54: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.Write
+      #55: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.WriteString
+      #56: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.WriteString
+      #57: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #58: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #59: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.loggingConn.Read
+      #60: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.loggingConn.Read
+      #61: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.loggingConn.Write
+      #62: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.loggingConn.Write
+      #63: service.go:51:17: sentinel.replay calls json.Decoder.Decode, which eventually calls http.maxBytesReader.Read
+      #64: service.go:51:17: sentinel.replay calls json.Decoder.Decode, which eventually calls http.maxBytesReader.Read
+      #65: service.go:80:2: sentinel.serve calls pgxpool.Pool.Close, which eventually calls http.onceCloseListener.Close
+      #66: service.go:80:2: sentinel.serve calls pgxpool.Pool.Close, which eventually calls http.onceCloseListener.Close
+      #67: sensor_linux.go:29:38: sentinel.sensor calls ebpf.LoadCollectionSpec, which eventually calls http.response.Write
+      #68: sensor_linux.go:29:38: sentinel.sensor calls ebpf.LoadCollectionSpec, which eventually calls http.response.Write
+      #69: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.response.WriteString
+      #70: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.response.WriteString
+
+Vulnerability #8: GO-2026-6611
+    Excessive CPU consumption from repeated initial window changes in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6611
+  Standard library
+    Found in: net/http@go1.25.14
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: service.go:86:14: sentinel.serve calls http.ServeMux.HandleFunc
+      #2: service.go:86:14: sentinel.serve calls http.ServeMux.HandleFunc
+      #3: service.go:132:35: sentinel.serve calls http.Server.Close
+      #4: service.go:132:35: sentinel.serve calls http.Server.Close
+      #5: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe
+      #6: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe
+      #7: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.body.Read
+      #8: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.body.Read
+      #9: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyEOFSignal.Read
+      #10: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyEOFSignal.Read
+      #11: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyLocked.Read
+      #12: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyLocked.Read
+      #13: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.checkConnErrorWriter.Write
+      #14: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.checkConnErrorWriter.Write
+      #15: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.chunkWriter.Write
+      #16: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.chunkWriter.Write
+      #17: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.connReader.Read
+      #18: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.connReader.Read
+      #19: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.expectContinueReader.Read
+      #20: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.expectContinueReader.Read
+      #21: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2ConnectionError.Error
+      #22: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2ConnectionError.Error
+      #23: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #24: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #25: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #26: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #27: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #28: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #29: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #30: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #31: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #32: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #33: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #34: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #35: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2StreamError.Error
+      #36: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2StreamError.Error
+      #37: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #38: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #39: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2chunkWriter.Write
+      #40: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2chunkWriter.Write
+      #41: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2connError.Error
+      #42: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2connError.Error
+      #43: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2duplicatePseudoHeaderError.Error
+      #44: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2duplicatePseudoHeaderError.Error
+      #45: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldNameError.Error
+      #46: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldNameError.Error
+      #47: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldValueError.Error
+      #48: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldValueError.Error
+      #49: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2pseudoHeaderError.Error
+      #50: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2pseudoHeaderError.Error
+      #51: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2requestBody.Read
+      #52: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2requestBody.Read
+      #53: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.Write
+      #54: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.Write
+      #55: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.WriteString
+      #56: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.WriteString
+      #57: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #58: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #59: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.loggingConn.Read
+      #60: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.loggingConn.Read
+      #61: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.loggingConn.Write
+      #62: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.loggingConn.Write
+      #63: service.go:51:17: sentinel.replay calls json.Decoder.Decode, which eventually calls http.maxBytesReader.Read
+      #64: service.go:51:17: sentinel.replay calls json.Decoder.Decode, which eventually calls http.maxBytesReader.Read
+      #65: service.go:80:2: sentinel.serve calls pgxpool.Pool.Close, which eventually calls http.onceCloseListener.Close
+      #66: service.go:80:2: sentinel.serve calls pgxpool.Pool.Close, which eventually calls http.onceCloseListener.Close
+      #67: sensor_linux.go:29:38: sentinel.sensor calls ebpf.LoadCollectionSpec, which eventually calls http.response.Write
+      #68: sensor_linux.go:29:38: sentinel.sensor calls ebpf.LoadCollectionSpec, which eventually calls http.response.Write
+      #69: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.response.WriteString
+      #70: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.response.WriteString
+
+Vulnerability #9: GO-2026-6608
+    Memory limit bypass when parsing MIME headers in net/textproto,
+    mime/multipart
+  More info: https://pkg.go.dev/vuln/GO-2026-6608
+  Standard library
+    Found in: net/textproto@go1.25.14
+    Fixed in: net/textproto@go1.26.9
+    Example traces found:
+      #1: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe, which eventually calls textproto.Reader.ReadMIMEHeader
+
+Vulnerability #10: GO-2026-6607
+    Reject malformed ECH outer extension references in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-6607
+  Standard library
+    Found in: crypto/tls@go1.25.14
+    Fixed in: crypto/tls@go1.26.9
+    Example traces found:
+      #1: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe, which eventually calls tls.Conn.HandshakeContext
+      #2: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls tls.Conn.Read
+      #3: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe, which eventually calls tls.Conn.Write
+
+Vulnerability #11: GO-2026-6603
+    HTTP/2 server memory exhaustion due to Trailer headers in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6603
+  Standard library
+    Found in: net/http@go1.25.14
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: service.go:86:14: sentinel.serve calls http.ServeMux.HandleFunc
+      #2: service.go:86:14: sentinel.serve calls http.ServeMux.HandleFunc
+      #3: service.go:132:35: sentinel.serve calls http.Server.Close
+      #4: service.go:132:35: sentinel.serve calls http.Server.Close
+      #5: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe
+      #6: service.go:133:24: sentinel.serve calls http.Server.ListenAndServe
+      #7: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.body.Read
+      #8: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.body.Read
+      #9: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyEOFSignal.Read
+      #10: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyEOFSignal.Read
+      #11: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyLocked.Read
+      #12: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.bodyLocked.Read
+      #13: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.checkConnErrorWriter.Write
+      #14: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.checkConnErrorWriter.Write
+      #15: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.chunkWriter.Write
+      #16: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.chunkWriter.Write
+      #17: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.connReader.Read
+      #18: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.connReader.Read
+      #19: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.expectContinueReader.Read
+      #20: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.expectContinueReader.Read
+      #21: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2ConnectionError.Error
+      #22: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2ConnectionError.Error
+      #23: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #24: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #25: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #26: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #27: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #28: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #29: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #30: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #31: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #32: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #33: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #34: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #35: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2StreamError.Error
+      #36: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2StreamError.Error
+      #37: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #38: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #39: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2chunkWriter.Write
+      #40: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2chunkWriter.Write
+      #41: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2connError.Error
+      #42: sensor_linux.go:7:2: sentinel.init calls ebpf.init, which eventually calls http.http2connError.Error
+      #43: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2duplicatePseudoHeaderError.Error
+      #44: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2duplicatePseudoHeaderError.Error
+      #45: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldNameError.Error
+      #46: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldNameError.Error
+      #47: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldValueError.Error
+      #48: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2headerFieldValueError.Error
+      #49: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2pseudoHeaderError.Error
+      #50: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2pseudoHeaderError.Error
+      #51: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2requestBody.Read
+      #52: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.http2requestBody.Read
+      #53: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.Write
+      #54: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.Write
+      #55: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.WriteString
+      #56: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2responseWriter.WriteString
+      #57: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #58: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #59: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.loggingConn.Read
+      #60: service.go:47:37: sentinel.replay calls rand.Text, which eventually calls http.loggingConn.Read
+      #61: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.loggingConn.Write
+      #62: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.loggingConn.Write
+      #63: service.go:51:17: sentinel.replay calls json.Decoder.Decode, which eventually calls http.maxBytesReader.Read
+      #64: service.go:51:17: sentinel.replay calls json.Decoder.Decode, which eventually calls http.maxBytesReader.Read
+      #65: service.go:80:2: sentinel.serve calls pgxpool.Pool.Close, which eventually calls http.onceCloseListener.Close
+      #66: service.go:80:2: sentinel.serve calls pgxpool.Pool.Close, which eventually calls http.onceCloseListener.Close
+      #67: sensor_linux.go:29:38: sentinel.sensor calls ebpf.LoadCollectionSpec, which eventually calls http.response.Write
+      #68: sensor_linux.go:29:38: sentinel.sensor calls ebpf.LoadCollectionSpec, which eventually calls http.response.Write
+      #69: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.response.WriteString
+      #70: service.go:47:20: sentinel.replay calls fmt.Sprintf, which eventually calls http.response.WriteString
+
+Vulnerability #12: GO-2026-6238
+    Integer overflow in BTF parsing in github.com/cilium/ebpf
+  More info: https://pkg.go.dev/vuln/GO-2026-6238
+  Module: github.com/cilium/ebpf
+    Found in: github.com/cilium/ebpf@v0.19.0
+    Fixed in: github.com/cilium/ebpf@v0.22.0
+    Example traces found:
+      #1: sensor_linux.go:33:30: sentinel.sensor calls ebpf.NewCollection, which eventually calls btf.Cache.Kernel
+      #2: sensor_linux.go:33:30: sentinel.sensor calls ebpf.NewCollection, which eventually calls btf.Cache.Module
+      #3: sensor_linux.go:33:30: sentinel.sensor calls ebpf.NewCollection, which eventually calls btf.Handle.Spec
+      #4: sensor_linux.go:33:30: sentinel.sensor calls ebpf.NewCollection, which eventually calls btf.LoadKernelSpec
+      #5: sensor_linux.go:29:38: sentinel.sensor calls ebpf.LoadCollectionSpec, which eventually calls btf.LoadSpecAndExtInfosFromReader
+
+Vulnerability #13: GO-2026-5970
+    Infinite loop on invalid input in golang.org/x/text
+  More info: https://pkg.go.dev/vuln/GO-2026-5970
+  Module: golang.org/x/text
+    Found in: golang.org/x/text@v0.24.0
+    Fixed in: golang.org/x/text@v0.39.0
+    Example traces found:
+      #1: service.go:39:20: sentinel.replay calls pgxpool.Pool.Exec, which eventually calls norm.Form.Properties
+      #2: service.go:39:20: sentinel.replay calls pgxpool.Pool.Exec, which eventually calls norm.Form.Span
+      #3: service.go:39:20: sentinel.replay calls pgxpool.Pool.Exec, which eventually calls norm.Form.Transform
+
+Vulnerability #14: GO-2026-5004
+    SQL Injection via placeholder confusion with dollar quoted string literals
+    in github.com/jackc/pgx
+  More info: https://pkg.go.dev/vuln/GO-2026-5004
+  Module: github.com/jackc/pgx/v5
+    Found in: github.com/jackc/pgx/v5@v5.7.6
+    Fixed in: github.com/jackc/pgx/v5@v5.9.2
+    Example traces found:
+      #1: service.go:39:20: sentinel.replay calls pgxpool.Pool.Exec, which eventually calls sanitize.SanitizeSQL
+
+Your code is affected by 14 vulnerabilities from 3 modules and the Go standard library.
+This scan also found 10 vulnerabilities in packages you import and 22
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+Use '-show verbose' for more details.

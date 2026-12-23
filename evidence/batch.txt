@@ -1,0 +1,36 @@
+ref-127ee1fc
+WSL2
+2026/12/22 12:31:08 INFO attached
+1797942668.309061886
+1797942668.604894401
+VmHWM:	   25712 kB
+VmRSS:	   20364 kB
+agent CPU ticks (user, system) 6 3
+100
+2026/12/22 12:31:10 INFO observed filtered reserveFailures emitted counts="[6029 27 0 6002]" queueDrops=0
+2026/12/22 12:31:10 INFO agent health="{RingFailures:0 Decoded:6002 Dropped:0 Committed:6002 Unconfirmed:0 Retries:0 Depth:0 Peak:193 Running:false}"
+ count | count |      percentile_disc      |      span       
+-------+-------+---------------------------+-----------------
+  6002 |  6002 | {1199596,4445854,7093097} | 00:00:00.303649
+(1 row)
+
+   ?column?    | count | alerts 
+---------------+-------+--------
+ open_read     |  1500 |      0
+ exec          |     1 |      1
+ connect_19001 |  1500 |      1
+ exit          |     1 |      0
+ connect_19000 |  1500 |      0
+ open_write    |  1500 |      1
+(6 rows)
+
+                               ?column?                                | count 
+-----------------------------------------------------------------------+-------
+ {"Pod": "", "Node": "", "Container": "ref-127ee1fc", "Namespace": ""} |  6002
+(1 row)
+
+ risk | status 
+------+--------
+  100 | OPEN
+(1 row)
+

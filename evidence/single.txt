@@ -1,0 +1,36 @@
+ref-e29c23e8
+WSL2
+2026/12/22 12:31:00 INFO attached
+1797942660.464662162
+1797942660.778340356
+VmHWM:	   23892 kB
+VmRSS:	   20852 kB
+agent CPU ticks (user, system) 11 9
+100
+2026/12/22 12:31:02 INFO observed filtered reserveFailures emitted counts="[6028 26 0 6002]" queueDrops=0
+2026/12/22 12:31:04 INFO agent health="{RingFailures:0 Decoded:6002 Dropped:0 Committed:6002 Unconfirmed:0 Retries:0 Depth:0 Peak:5547 Running:false}"
+ count | count |          percentile_disc           |      span       
+-------+-------+------------------------------------+-----------------
+  6002 |  6002 | {1768431236,3291650945,3483545895} | 00:00:03.824411
+(1 row)
+
+   ?column?    | count | alerts 
+---------------+-------+--------
+ open_read     |  1500 |      0
+ exec          |     1 |      1
+ connect_19001 |  1500 |      1
+ exit          |     1 |      0
+ connect_19000 |  1500 |      0
+ open_write    |  1500 |      1
+(6 rows)
+
+                               ?column?                                | count 
+-----------------------------------------------------------------------+-------
+ {"Pod": "", "Node": "", "Container": "ref-e29c23e8", "Namespace": ""} |  6002
+(1 row)
+
+ risk | status 
+------+--------
+  100 | OPEN
+(1 row)
+

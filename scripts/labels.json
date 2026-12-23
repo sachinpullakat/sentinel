@@ -1,0 +1,92 @@
+[
+  {
+    "Name": "normal",
+    "Kinds": [
+      "normal"
+    ],
+    "Want": 0
+  },
+  {
+    "Name": "unexpected",
+    "Kinds": [
+      "exec"
+    ],
+    "Want": 1
+  },
+  {
+    "Name": "read",
+    "Kinds": [
+      "open_read"
+    ],
+    "Want": 0
+  },
+  {
+    "Name": "write",
+    "Kinds": [
+      "open_write"
+    ],
+    "Want": 1
+  },
+  {
+    "Name": "approved",
+    "Kinds": [
+      "connect_19000"
+    ],
+    "Want": 0
+  },
+  {
+    "Name": "unexpected port",
+    "Kinds": [
+      "connect_19001"
+    ],
+    "Want": 1
+  },
+  {
+    "Name": "dedup",
+    "Kinds": [
+      "open_write",
+      "open_write"
+    ],
+    "Want": 1
+  },
+  {
+    "Name": "mixed quiet",
+    "Kinds": [
+      "open_read",
+      "connect_19000",
+      "exit"
+    ],
+    "Want": 0
+  },
+  {
+    "Name": "sequence",
+    "Kinds": [
+      "exec",
+      "exit"
+    ],
+    "Want": 2
+  },
+  {
+    "Name": "single fork",
+    "Kinds": [
+      "fork"
+    ],
+    "Want": 0
+  },
+  {
+    "Name": "burst",
+    "Kinds": [
+      "fork",
+      "fork",
+      "fork"
+    ],
+    "Want": 1
+  },
+  {
+    "Name": "exit alone",
+    "Kinds": [
+      "exit"
+    ],
+    "Want": 0
+  }
+]

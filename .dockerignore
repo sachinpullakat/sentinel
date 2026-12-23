@@ -1,0 +1,10 @@
+*
+!*.go
+!go.*
+!Makefile
+!rules.yaml
+!index.html
+!schema.sql
+!bpf
+!bpf/**
+!scripts/work.c
