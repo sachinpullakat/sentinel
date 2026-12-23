@@ -1,6 +1,6 @@
 # Sentinel · Phase III completion review
 
-**Validated for a controlled local portfolio demonstration. Production readiness remains unverified.** No GitHub repository was published and no Vercel deployment was made. Run the static page directly from [public-demo](public-demo/index.html). Only that folder is prepared for static hosting.
+**Validated for a controlled local portfolio demonstration. Production readiness remains unverified.** At the Phase III checkpoint the project was local. See the README for subsequent publication. Run the static page directly from [public-demo](public-demo/index.html). Only that folder is prepared for static hosting.
 
 ## Acceptance record
 
@@ -19,7 +19,7 @@
 | Security review | COMPLETE AND VERIFIED | [Review](FINAL_SECURITY_REVIEW.md), [module scan](evidence/p3/release-scan.log) and [redacted secret scan](evidence/p3/secrets.log). Non-exhaustive. |
 | Documentation and release package | COMPLETE AND VERIFIED | [README](README.md), [runbook](DEMONSTRATION_GUIDE.md), [license](LICENSE), [BPF license](bpf/LICENSE), [release notes](RELEASE.md). |
 | Recorded static demo | COMPLETE AND VERIFIED | [Offline browser check](evidence/p3/static-browser.log) and [screenshot](evidence/p3/public-1440.png). No live credentials or API client. |
-| Hosted CI and Vercel hosting | IMPLEMENTED BUT UNVERIFIED | Workflow and static configuration prepared locally. Hosted execution has not occurred. |
+| Hosted CI and Vercel hosting | IMPLEMENTED BUT UNVERIFIED | Historical checkpoint. See the current README and GitHub Actions for publication status. |
 | Full factorial cost analysis | PARTIALLY IMPLEMENTED | [Benchmarks](PERFORMANCE_REGRESSION_REPORT.md) compare historical, ordered and combined results. No isolated spool-only experiment. |
 | Automatic workload discovery and node-loss durability | NOT IMPLEMENTED | The deployment requires fresh trusted inventory and uses emptyDir. |
 | Independent physical-kernel validation | BLOCKED | Both kind nodes run on Docker Desktop. Repeat on separate owned Linux VMs with BTF and compatible permissions. |

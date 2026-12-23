@@ -8,7 +8,7 @@
 
 **Local disk.** [Spool implementation](spool.go) requires an owner-only directory with an exclusive lock and creates 0600 files. Use a trusted parent directory and dedicated encrypted local filesystem. Checksums detect damage, not malicious replacement. Disk quotas cover segment bytes, not database retention, directory overhead or other processes. Protect backups. No automatic event or audit retention. See [failure review](FAILURE_RECOVERY_REPORT.md).
 
-**Scans.** [Go module verification and govulncheck v1.11.0](evidence/p3/release-scan.log) found no reachable known Go vulnerability and one module advisory outside detected call paths. [Gitleaks v8.24.3](evidence/p3/secrets.log) reported no leaks in its directory scan. The scans do not establish absence of secrets in excluded files or cover all OS packages, image layers, Git history, JavaScript or kernel security. Hosted CI has not run. Pin action/image digests and review third-party licenses before distribution.
+**Scans.** [Go module verification and govulncheck v1.11.0](evidence/p3/release-scan.log) found no reachable known Go vulnerability and one module advisory outside detected call paths. [Gitleaks v8.24.3](evidence/p3/secrets.log) reported no leaks in its directory scan. The scans do not establish absence of secrets in excluded files or cover all OS packages, image layers, Git history, JavaScript or kernel security. See GitHub Actions for subsequent hosted checks. Pin action/image digests and review third-party licenses before distribution.
 
 ## Remaining risks in priority order
 

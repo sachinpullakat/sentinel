@@ -2,7 +2,7 @@
 
 **eBPF-powered Linux runtime security engine**
 
-[Engineering case studies](CASE_STUDIES.md) · [Source](https://github.com/sachinpullakat/sentinel) · [Evidence guide](evidence/README.md)
+[Open the recorded interactive demo](https://sentinel-runtime-security.vercel.app/) · [Engineering case studies](CASE_STUDIES.md) · [Source](https://github.com/sachinpullakat/sentinel) · [Evidence guide](evidence/README.md)
 
 Sentinel is an eBPF runtime security lab by [Sachin Pullakat](https://github.com/sachinpullakat). It traces selected Linux process, file and network activity, correlates events in Go, and writes findings to PostgreSQL through a bounded disk spool. An authenticated browser view follows evidence from a process to an incident.
 

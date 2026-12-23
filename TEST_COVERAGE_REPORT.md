@@ -4,7 +4,7 @@
 
 [Verification script](scripts/verify.ps1) with -Sensors rebuilt BPF, checked gofmt, ran vet, executed go test -race with PostgreSQL and real Linux BPF, and rebuilt the binaries. [Build log](evidence/p3/verify.log). Plain unprivileged CI omits gated tests unless their environments are supplied. The [first BPF test attempt](evidence/p3/timer-failure.log) timed out under unrelated event traffic. A periodic ticker fixed stimulus starvation. TestQueue intentionally increments a global counter, so the later in-process probe log can show queueDrops=1. Use isolated benchmark counters for loss. The [fuzz campaigns](evidence/p3/fuzz.log) are short smoke tests.
 
-[Live browser](evidence/p3/live-browser.log) and [offline browser](evidence/p3/static-browser.log) exercised Edge using Playwright. The live check verified stream changes, timeline, ancestry, container ID, spool indicators and filtering. The browser was not run through an outage. [Recovery](FAILURE_RECOVERY_REPORT.md) is verified separately at the agent and SQL boundaries. Browser checks use plain JavaScript. No hosted Actions run was performed.
+[Live browser](evidence/p3/live-browser.log) and [offline browser](evidence/p3/static-browser.log) exercised Edge using Playwright. The live check verified stream changes, timeline, ancestry, container ID, spool indicators and filtering. The browser was not run through an outage. [Recovery](FAILURE_RECOVERY_REPORT.md) is verified separately at the agent and SQL boundaries. Browser checks use plain JavaScript. The local validation above predates hosted Actions. See the repository Actions tab for hosted status.
 
 ---
 
